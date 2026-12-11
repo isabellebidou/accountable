@@ -9,6 +9,8 @@
 
 - Project started; no application code yet.
 
+- Three dashboard and pipeline mockups made in `mockups/`. Mockup 3 (icon rail, editorial) is chosen, and `spec.md` is updated to match.
+
 ## Next
 
 Build in this order, checking each step before the next (details in `spec.md`):

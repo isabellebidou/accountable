@@ -107,7 +107,8 @@ Stage colors for charts, column heads and badges: New Sea Green, Qualified Marig
 
 ### Layout
 
-- A fixed left sidebar, 220px, on a white panel: the Accountable name, then Dashboard, Organizations, Contacts, Deals, Pipeline. The current section has a Sea Green tinted background.
+- The chosen direction is mockup 3 (`docs/mockups/mockup-3-editorial.html`, with screenshots beside it). Where this file and the mockup differ in look, the mockup wins.
+- A floating icon rail on the left, 96px wide, in a rounded white panel: the Accountable mark, then icons for Dashboard, Organizations, Contacts, Deals, Pipeline. Each icon has a text label as its tooltip and accessible name. The current section is a Midnight rounded square with a white icon.
 - A content area with a page title, the primary action on the right, and the content in panels on the page background.
 - Tables sit in a panel with the search box above and the "Add" button at the top right. Row actions (edit, delete) are icon buttons at the row end. Row click opens the detail page.
 - Add and edit use a side panel that slides in from the right, so the table stays visible. Delete uses a centered dialog that names the record and the consequences.
@@ -115,14 +116,16 @@ Stage colors for charts, column heads and badges: New Sea Green, Qualified Marig
 
 ### Dashboard
 
-Top row, four stat tiles: open pipeline value, expected revenue, deals won in the last 6 months, revenue won in the last 6 months. Each shows its figure in JetBrains Mono.
+The page opens with a headline in Instrument Serif ("Here is how sales are going.") and the date.
+
+Top row, four solid-fill stat tiles: revenue won (Sea Green), open pipeline (Marigold), expected revenue (Coral) and deals won (Cerulean, white text). Revenue won and deals won cover the last 6 months. Each shows its figure in JetBrains Mono.
 
 Then, in a grid:
 
-- **Revenue won by month**: line chart, last 6 months, Sea Green line, markers on points, tooltip with the month and "USD" amount.
-- **Deals won by month**: bar chart, same months, Cerulean bars, with the count labelled on each bar.
-- **Pipeline by stage**: horizontal stacked bar of open value by stage, in stage colors, with a legend that also shows each stage's count and value.
-- **Sales funnel**: horizontal bars for New to Won, as defined in concern 4, with the value on each bar and the share of the first stage.
+- **Revenue won by month**: wide line chart, last 6 months, Midnight line with a pale fill, markers on points, value labels, tooltip with the month and "USD" amount.
+- **Deals won by month**: bar chart, same months, Coral bars, with the count labelled on each bar.
+- **Open pipeline**: donut of open value by stage, in stage colors, with the open total in the middle and a legend of each stage's value.
+- **Sales funnel**: vertical columns for New to Won, as defined in concern 4, each in its stage color with its value above it.
 - **Follow-ups**: overdue first (Raspberry date), then upcoming, with a "Mark done" action and a link to the record.
 - **Recent activity**: the latest 10 activities including stage changes, with the record they belong to.
 - **Needs contact**: a short list of deals with no main contact, each linking to the deal. The panel is hidden when the list is empty.
@@ -131,7 +134,7 @@ Chart rules: direct labels where they fit, no 3D, no gradient fills, gridlines i
 
 ### Pipeline board
 
-- Six columns side by side, horizontally scrollable if the screen is narrow, each 280px wide. A column head shows the stage name with its color dot, the card count, the column's value and expected revenue. The board head shows the open totals.
+- Six columns side by side that share the width (at least 190px each, so all six fit at 1440px), scrolling sideways only on narrower screens. Each column is a rounded panel tinted in its stage color, and a strip above the board shows the open value split by stage. A column head shows the stage name with its color dot, the card count, the column's value and expected revenue. The board head shows the open totals.
 - A card shows deal name, organization, value, probability, close date and the main contact's name. A late deal shows its date in Raspberry with a "Late" tag. A deal with no main contact shows a "Needs contact" tag.
 - dnd-kit with sortable lists. A card can be dropped between any two cards in any column, or in an empty one. The card moves at once in the interface, then `POST /deals/{id}/move` confirms; on failure the card goes back and an error message shows.
 - Each column has an "Add deal" button at its bottom that opens the add panel with the stage fixed to that column.
