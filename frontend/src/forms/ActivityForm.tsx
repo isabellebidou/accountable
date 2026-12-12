@@ -6,7 +6,8 @@ type Parent = { contact_id: number } | { deal_id: number };
 
 interface Props {
   initial?: Activity;
-  parent: Parent;
+  /** Where a new entry goes. An edited entry stays on the record it already belongs to. */
+  parent?: Parent;
   /** Pre-filled date for a new entry, as YYYY-MM-DD. */
   today: string;
   onSubmit: (body: Record<string, unknown>) => Promise<unknown>;
@@ -37,9 +38,10 @@ export default function ActivityForm({ initial, parent, today, onSubmit, onCance
         description,
         occurred_at: occurredAt,
         follow_up_date: followUp || null,
+        done: Boolean(initial?.done) && followUp === initial?.follow_up_date, // a new date is a new task
         contact_id: null,
         deal_id: null,
-        ...parent,
+        ...(initial ? { contact_id: initial.contact_id, deal_id: initial.deal_id } : parent),
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save.");

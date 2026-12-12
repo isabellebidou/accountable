@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
 from . import db, rules, seed
 from .routers import activities, contacts, dashboard, deals, organizations
@@ -16,6 +17,8 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Accountable", lifespan=lifespan)
+# there is no sign-in, so refuse other host names (this stops DNS rebinding from a web page)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
 
 @app.get("/api/health")

@@ -1,11 +1,13 @@
 import { ArrowLeft, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { isMissing } from "../api/client";
 import { useList, useRecord, useSave } from "../api/hooks";
 import Badge from "../components/Badge";
 import ActivitySection from "../components/ActivitySection";
 import DeleteFlow from "../components/DeleteFlow";
 import EmptyState from "../components/EmptyState";
+import LoadError from "../components/LoadError";
 import Money from "../components/Money";
 import PageHeader from "../components/PageHeader";
 import SidePanel from "../components/SidePanel";
@@ -25,8 +27,8 @@ export default function DealDetail() {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  if (error) return <EmptyState>This deal no longer exists.</EmptyState>;
-  if (!deal) return null;
+  if (isMissing(error)) return <EmptyState>This deal no longer exists.</EmptyState>;
+  if (!deal) return error ? <LoadError what="this deal" /> : null;
 
   return (
     <div className="stack">

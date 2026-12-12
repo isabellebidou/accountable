@@ -1,5 +1,5 @@
 import {
-  closestCenter, DndContext, DragOverlay, getFirstCollision, KeyboardSensor, PointerSensor, pointerWithin,
+  closestCenter, closestCorners, DndContext, DragOverlay, getFirstCollision, KeyboardSensor, PointerSensor, pointerWithin,
   useDroppable, useSensor, useSensors,
   type CollisionDetection, type DragEndEvent, type DragOverEvent, type DragStartEvent,
 } from "@dnd-kit/core";
@@ -11,6 +11,7 @@ import { api } from "../api/client";
 import { useList, useSave } from "../api/hooks";
 import { STAGE_DOT } from "../components/Badge";
 import DealCard, { CardBody } from "../components/DealCard";
+import LoadError from "../components/LoadError";
 import Money from "../components/Money";
 import PageHeader from "../components/PageHeader";
 import SidePanel from "../components/SidePanel";
@@ -71,7 +72,7 @@ function Column({
 
 export default function Pipeline() {
   const qc = useQueryClient();
-  const { data: deals = [] } = useList<Deal>("deals");
+  const { data: deals = [], isLoadingError } = useList<Deal>("deals");
   const { data: organizations = [] } = useList<Organization>("organizations");
   const { data: contacts = [] } = useList<Contact>("contacts");
   const save = useSave<Deal>("deals");
@@ -114,7 +115,9 @@ export default function Pipeline() {
   }, [columns]);
   const detectCollisions: CollisionDetection = useCallback(
     (args) => {
-      // Only the pointer counts. In the gap between two columns nothing changes, which avoids a flip-flop.
+      // A keyboard drag has no pointer, so go by where the card is.
+      if (!args.pointerCoordinates) return closestCorners(args);
+      // With a mouse or finger only the pointer counts. In the gap between two columns nothing changes, which avoids a flip-flop.
       let overId = getFirstCollision(pointerWithin(args), "id");
       if (overId !== null && overId !== undefined) {
         const stage = typeof overId === "string" && overId.startsWith("col:") ? (overId.slice(4) as Stage) : undefined;
@@ -141,6 +144,7 @@ export default function Pipeline() {
       : STAGES.find((s) => cols[s].includes(Number(id)));
 
   function onDragStart(e: DragStartEvent) {
+    lastOverId.current = null; // the last drag's target must not carry over
     setDragging({ id: Number(e.active.id), columns: boardColumns });
   }
 
@@ -193,6 +197,8 @@ export default function Pipeline() {
       move.mutate({ id: current.id, stage: finalStage, index });
     }
   }
+
+  if (isLoadingError) return <LoadError what="the pipeline" />;
 
   const open = openTotals(deals);
   const activeDeal = dragging ? deals.find((d) => d.id === dragging.id) : undefined;

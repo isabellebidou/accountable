@@ -5,7 +5,8 @@
 - Intent, spec and mockup (mockup 3, icon rail) written.
 - Phases 1 to 9 of `plan.md` built: skeleton, data model and seed, organizations, contacts and deals, activities and timelines, pipeline board, dashboard, polish, small screens.
 - Small screens (phase 9): below 720px wide the rail is a bottom bar and the dashboard stacks in one column. The donut tooltip now sits above its centre label (all chart tooltips share `TOOLTIP` in `charts/shared.ts`).
-- `npm test` is green: 66 pytest, 41 Vitest and 34 Playwright tests (Chrome).
+- Review fixes: activity edits keep their record and done state; moving a contact clears them from the old organization's deals; closed deals keep their close date; a typed probability is kept and checked; the pipeline works from the keyboard; screens say when data cannot be loaded; deal values are capped; the API answers only to local host names.
+- `npm test` is green: 73 pytest, 44 Vitest and 40 Playwright tests (Chrome).
 
 ## Still to do
 
@@ -31,10 +32,10 @@ npm test         # pytest, Vitest and Playwright; needs nothing else running
 
 Run `npm run seed`, then `npm run dev`, open the app with the console open.
 
-- [ ] Start with the one documented command and land on the dashboard.
-- [ ] Use every section and every action in `intent.md` the way a salesperson would.
-- [ ] Compare each screen with the mockup and the brand by eye (`e2e/screenshots/` has them all).
-- [ ] No errors in the console on any screen.
+- [x] Start with the one documented command and land on the dashboard.
+- [x] Use every section and every action in `intent.md` the way a salesperson would.
+- [x] Compare each screen with the mockup and the brand by eye (`e2e/screenshots/` has them all).
+- [x] No errors in the console on any screen.
 
 ## Notes for whoever continues
 

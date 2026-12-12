@@ -109,12 +109,16 @@ def update_deal(deal_id: int, body: DealIn):
         stage_changed = body.stage != old["stage"]
         fields = dict(name=body.name, organization_id=body.organization_id, contact_id=contact_id,
                       value=body.value, close_date=body.close_date)
+        if body.close_date is None and not stage_changed and not rules.is_open(body.stage):
+            fields["close_date"] = old["close_date"]  # a closed deal keeps the date it closed
         if not stage_changed:
             fields["probability"] = body.probability if body.probability is not None else old["probability"]
         conn.execute(update(d).where(d.c.id == deal_id).values(**fields))
         if stage_changed:
             # same code as a drag: new probability, close date for Won and Lost, end of the new column, log entry
             _place(conn, get_or_404(conn, d, deal_id), body.stage, None)
+            if body.probability is not None:  # typed together with the new stage
+                conn.execute(update(d).where(d.c.id == deal_id).values(probability=body.probability))
         return _one(conn, deal_id)
 
 

@@ -96,3 +96,12 @@ test("deal form with a fixed stage cannot change it", () => {
   expect(screen.getByLabelText("Stage")).toHaveValue("Proposal");
   expect(screen.getByLabelText("Stage")).toBeDisabled();
 });
+
+test("deal form rejects a probability that is not a number", async () => {
+  const onSubmit = vi.fn();
+  render(<DealForm organizations={orgs} contacts={people} onSubmit={onSubmit} onCancel={() => {}} />);
+  await userEvent.type(screen.getByLabelText("Probability (%)"), "abc");
+  await userEvent.click(screen.getByRole("button", { name: "Save" }));
+  expect(screen.getByText("Probability must be between 0 and 100.")).toBeInTheDocument();
+  expect(onSubmit).not.toHaveBeenCalled();
+});

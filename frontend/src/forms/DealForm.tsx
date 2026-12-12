@@ -49,7 +49,7 @@ export default function DealForm({
     if (!organizationId) found.organization = "Choose an organization.";
     if (value.trim() === "") found.value = "Value is required.";
     else if (Number(value) < 0 || Number.isNaN(Number(value))) found.value = "Value must be zero or more.";
-    if (probability !== "" && (Number(probability) < 0 || Number(probability) > 100))
+    if (probability !== "" && !(Number(probability) >= 0 && Number(probability) <= 100))
       found.probability = "Probability must be between 0 and 100.";
     setErrors(found);
     if (Object.keys(found).length) return;

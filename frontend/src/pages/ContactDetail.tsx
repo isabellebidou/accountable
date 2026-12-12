@@ -1,11 +1,13 @@
 import { ArrowLeft, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { isMissing } from "../api/client";
 import { useList, useRecord, useSave } from "../api/hooks";
 import Badge from "../components/Badge";
 import ActivitySection from "../components/ActivitySection";
 import DeleteFlow from "../components/DeleteFlow";
 import EmptyState from "../components/EmptyState";
+import LoadError from "../components/LoadError";
 import LinkedList from "../components/LinkedList";
 import Money from "../components/Money";
 import PageHeader from "../components/PageHeader";
@@ -24,8 +26,8 @@ export default function ContactDetail() {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  if (error) return <EmptyState>This contact no longer exists.</EmptyState>;
-  if (!contact) return null;
+  if (isMissing(error)) return <EmptyState>This contact no longer exists.</EmptyState>;
+  if (!contact) return error ? <LoadError what="this contact" /> : null;
   const mine = deals.filter((d) => d.contact_id === id);
 
   return (

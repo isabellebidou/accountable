@@ -1,10 +1,12 @@
 import { ArrowLeft, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { isMissing } from "../api/client";
 import { useList, useRecord, useSave } from "../api/hooks";
 import DeleteFlow from "../components/DeleteFlow";
 import Badge from "../components/Badge";
 import EmptyState from "../components/EmptyState";
+import LoadError from "../components/LoadError";
 import LinkedList from "../components/LinkedList";
 import Money from "../components/Money";
 import PageHeader from "../components/PageHeader";
@@ -22,8 +24,8 @@ export default function OrganizationDetail() {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  if (error) return <EmptyState>This organization no longer exists.</EmptyState>;
-  if (!org) return null;
+  if (isMissing(error)) return <EmptyState>This organization no longer exists.</EmptyState>;
+  if (!org) return error ? <LoadError what="this organization" /> : null;
 
   return (
     <div className="stack">

@@ -4,6 +4,7 @@ import { useList, useSave } from "../api/hooks";
 import Badge from "../components/Badge";
 import DataTable, { type Col } from "../components/DataTable";
 import DeleteFlow, { type DeleteTarget } from "../components/DeleteFlow";
+import LoadError from "../components/LoadError";
 import Money from "../components/Money";
 import PageHeader from "../components/PageHeader";
 import SidePanel from "../components/SidePanel";
@@ -71,12 +72,14 @@ export const dealColumns: Col<Deal>[] = [
 
 export default function Deals() {
   const navigate = useNavigate();
-  const { data = [] } = useList<Deal>("deals");
+  const { data = [], isLoadingError } = useList<Deal>("deals");
   const { data: organizations = [] } = useList<Organization>("organizations");
   const { data: contacts = [] } = useList<Contact>("contacts");
   const save = useSave<Deal>("deals");
   const [panel, setPanel] = useState<{ record?: Deal } | null>(null);
   const [target, setTarget] = useState<DeleteTarget | null>(null);
+
+  if (isLoadingError) return <LoadError what="the deals" />;
 
   return (
     <>

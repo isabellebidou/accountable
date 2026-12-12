@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useList, useSave } from "../api/hooks";
 import DataTable, { type Col } from "../components/DataTable";
 import DeleteFlow, { type DeleteTarget } from "../components/DeleteFlow";
+import LoadError from "../components/LoadError";
 import PageHeader from "../components/PageHeader";
 import SidePanel from "../components/SidePanel";
 import OrganizationForm from "../forms/OrganizationForm";
@@ -27,10 +28,12 @@ const columns: Col<Organization>[] = [
 
 export default function Organizations() {
   const navigate = useNavigate();
-  const { data = [] } = useList<Organization>("organizations");
+  const { data = [], isLoadingError } = useList<Organization>("organizations");
   const save = useSave<Organization>("organizations");
   const [panel, setPanel] = useState<{ record?: Organization } | null>(null);
   const [target, setTarget] = useState<DeleteTarget | null>(null);
+
+  if (isLoadingError) return <LoadError what="the organizations" />;
 
   return (
     <>

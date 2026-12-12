@@ -105,3 +105,42 @@ test("late deals stand out and deals without a contact are tagged", async ({ pag
   await expect(page.locator(".deal-card .tag", { hasText: "Needs contact" })).toHaveCount(1);
   await expect(page.locator(".d-date.late").first()).toBeVisible();
 });
+
+async function press(page: Page, ...keys: string[]) {
+  for (const key of keys) {
+    await page.keyboard.press(key);
+    await page.waitForTimeout(250); // the board re-measures between steps
+  }
+}
+
+test("Enter on a deal name opens the deal", async ({ page }) => {
+  await page.goto("/pipeline");
+  await cards(page, "New").first().locator(".d-name").focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/deals\/\d+$/);
+});
+
+test("a card can be moved with the keyboard", async ({ page }) => {
+  await page.goto("/pipeline");
+  await expect(cards(page, "New").first()).toBeVisible();
+  const name = (await names(page, "New"))[0];
+  await cards(page, "New").first().focus();
+  await press(page, "Space", "ArrowRight", "Space");
+  await expect.poll(() => names(page, "Qualified")).toContain(name);
+  await page.reload();
+  await expect(cards(page, "Qualified").first()).toBeVisible();
+  expect(await names(page, "Qualified")).toContain(name);
+});
+
+test("picking up and dropping with the keyboard after a mouse drag moves nothing", async ({ page }) => {
+  await page.goto("/pipeline");
+  await expect(cards(page, "New").first()).toBeVisible();
+  const count = await cards(page, "Proposal").count();
+  await drag(page, cards(page, "New").first(), cards(page, "Proposal").first());
+  await expect(cards(page, "Proposal")).toHaveCount(count + 1);
+  const before = await names(page, "New");
+  await cards(page, "New").first().focus();
+  await press(page, "Space", "Space");
+  await page.waitForLoadState("networkidle");
+  expect(await names(page, "New")).toEqual(before);
+});

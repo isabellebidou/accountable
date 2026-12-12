@@ -43,8 +43,13 @@ def read_contact(contact_id: int):
 @router.put("/{contact_id}")
 def update_contact(contact_id: int, body: ContactIn):
     with db.get_engine().begin() as conn:
-        get_or_404(conn, c, contact_id)
+        old = get_or_404(conn, c, contact_id)
         require_exists(conn, o, body.organization_id, "Organization")
+        if body.organization_id != old["organization_id"]:
+            # a main contact has to belong to the deal's organization, so those deals now need one
+            conn.execute(update(d).where(
+                d.c.contact_id == contact_id, d.c.organization_id.is_distinct_from(body.organization_id)
+            ).values(contact_id=None))
         conn.execute(update(c).where(c.c.id == contact_id).values(**body.model_dump()))
         return _one(conn, contact_id)
 

@@ -8,18 +8,17 @@ import type { Activity } from "../types";
 import ActivityIcon, { typeLabel } from "./ActivityIcon";
 import DeleteFlow from "./DeleteFlow";
 import EmptyState from "./EmptyState";
+import MarkDoneError from "./MarkDoneError";
 import SidePanel from "./SidePanel";
 
 interface Props {
   items: Activity[];
-  /** The contact or deal whose page this is, used when editing an entry. */
-  parent: { contact_id: number } | { deal_id: number };
   today: string;
   /** Show the deal name on entries that belong to a deal (used on contact pages). */
   showDeal?: boolean;
 }
 
-export default function Timeline({ items, parent, today, showDeal }: Props) {
+export default function Timeline({ items, today, showDeal }: Props) {
   const save = useSave("activities");
   const markDone = useMarkDone();
   const [editing, setEditing] = useState<Activity | null>(null);
@@ -29,6 +28,7 @@ export default function Timeline({ items, parent, today, showDeal }: Props) {
 
   return (
     <>
+      {markDone.isError && <MarkDoneError />}
       <ul className="timeline">
         {items.map((a) => {
           const label = typeLabel(a.type);
@@ -87,7 +87,6 @@ export default function Timeline({ items, parent, today, showDeal }: Props) {
         <SidePanel title="Edit activity" onClose={() => setEditing(null)}>
           <ActivityForm
             initial={editing}
-            parent={parent}
             today={today}
             onCancel={() => setEditing(null)}
             onSubmit={async (body) => {

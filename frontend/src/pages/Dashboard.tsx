@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { useDashboard, useMarkDone } from "../api/hooks";
 import ActivityIcon from "../components/ActivityIcon";
 import Badge from "../components/Badge";
+import LoadError from "../components/LoadError";
+import MarkDoneError from "../components/MarkDoneError";
 import Money from "../components/Money";
 import DealsBar from "../charts/DealsBar";
 import Funnel from "../charts/Funnel";
@@ -41,9 +43,9 @@ function dueLabel(item: FeedItem, today: string): string {
 }
 
 export default function Dashboard() {
-  const { data } = useDashboard();
+  const { data, error } = useDashboard();
   const markDone = useMarkDone();
-  if (!data) return null;
+  if (!data) return error ? <LoadError what="the dashboard" /> : null;
   const today = data.today;
 
   return (
@@ -80,6 +82,7 @@ export default function Dashboard() {
           <p className="note">Value of deals at or past each stage, in USD. Lost deals are left out.</p>
         </Panel>
         <Panel title="Follow-ups" sub="Overdue first" className="scroll-panel">
+          {markDone.isError && <MarkDoneError />}
           {data.follow_ups.length === 0 ? (
             <p className="empty">No follow-ups waiting.</p>
           ) : (

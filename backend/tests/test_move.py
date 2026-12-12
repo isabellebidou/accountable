@@ -90,7 +90,7 @@ def test_stage_change_through_edit_form_matches_a_move(client, make, engine):
     org = make.org()
     a = make.deal(org, name="A", stage="New", close_date="2027-06-01")
     make.deal(org, name="B", stage="Proposal")
-    body = {"name": "A", "organization_id": org["id"], "stage": "Proposal", "value": 1000, "probability": 99,
+    body = {"name": "A", "organization_id": org["id"], "stage": "Proposal", "value": 1000,
             "close_date": "2027-06-01"}
     r = client.put(f"/api/deals/{a['id']}", json=body)
     assert r.status_code == 200

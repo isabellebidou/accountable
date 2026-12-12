@@ -1,4 +1,11 @@
-export class ApiError extends Error {}
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
+
+/** True when the server says the record is not there (422 covers an id that is not a number). */
+export const isMissing = (error: unknown) => error instanceof ApiError && [404, 422].includes(error.status);
 
 function describe(detail: unknown): string {
   if (typeof detail === "string") return detail;
@@ -21,7 +28,7 @@ async function request<T>(method: string, url: string, body?: unknown): Promise<
   });
   if (res.status === 204) return undefined as T;
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(describe(data.detail));
+  if (!res.ok) throw new ApiError(describe(data.detail), res.status);
   return data as T;
 }
 

@@ -42,7 +42,7 @@ class DealIn(Body):
     organization_id: int
     contact_id: int | None = None
     stage: Stage
-    value: int = Field(ge=0)
+    value: int = Field(ge=0, le=1_000_000_000_000)
     probability: int | None = Field(default=None, ge=0, le=100)
     close_date: date | None = None
 

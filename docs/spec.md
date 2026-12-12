@@ -32,8 +32,9 @@ Each has the decision this spec takes. Change the decision and the spec follows.
 | Activity | type (note, call, email), contact or deal, description, date, follow-up date, done | type, one of contact or deal, description, date |
 
 - An activity belongs to exactly one contact or one deal.
-- A deal's main contact is chosen from the contacts of the deal's organization. Changing the organization clears a main contact that no longer fits.
-- Stage probabilities: New 10%, Qualified 25%, Proposal 50%, Negotiation 75%, Won 100%, Lost 0%. A deal takes the new stage's probability whenever its stage changes, in the form or by dragging. A probability typed by hand stays until the next stage change.
+- A deal's main contact is chosen from the contacts of the deal's organization. Changing the organization clears a main contact that no longer fits. Moving a contact to another organization does the same on the deals they lead, which are then flagged "Needs contact".
+- Stage probabilities: New 10%, Qualified 25%, Proposal 50%, Negotiation 75%, Won 100%, Lost 0%. A deal takes the new stage's probability whenever its stage changes, in the form or by dragging. A probability typed by hand, including one typed together with a new stage, stays until the next stage change.
+- A Won or Lost deal keeps its close date if the field is left blank while editing.
 - Open deals are those in New, Qualified, Proposal or Negotiation. Expected revenue is value times probability, summed over open deals.
 - A deal is late when it is open, has a close date and that date is before today.
 - A deal is flagged "Needs contact" when it has no main contact.
@@ -54,14 +55,14 @@ Each has the decision this spec takes. Change the decision and the spec follows.
 
 - Runs locally with `npm run dev`. `npm run seed` resets to sample data. `npm test` runs everything.
 - Data persists in a local SQLite file. Tests use their own database file.
-- Works offline in the latest Chrome. Light mode only, laptop and desktop widths (1280px and up are designed for; 1024px must not break).
+- Works offline in the latest Chrome. Light mode only. Designed for 1280px and up; 1024px must not break. Below 720px (phones) the rail becomes a bottom bar and the page is one column.
 
 ## Design
 
 ### Architecture
 
 - `frontend/`: React, TypeScript, Vite. Talks to the backend over JSON on `/api`. In development Vite proxies `/api` to the backend, so there is no CORS setup.
-- `backend/`: FastAPI, SQLAlchemy Core with no raw SQL, SQLite. The backend listens on `127.0.0.1` only, since there is no sign-in yet.
+- `backend/`: FastAPI, SQLAlchemy Core with no raw SQL, SQLite. The backend listens on `127.0.0.1` only and answers only to the host names `127.0.0.1` and `localhost`, since there is no sign-in yet.
 - `e2e/`: Playwright Test using installed Chrome. It starts the app on a separate port and a separate database file.
 - Libraries, per the stack's "don't hand-roll" rule: TanStack Table (sorting, search), dnd-kit (pipeline drag and drop), Recharts (charts), TanStack Query (data fetching and refreshing after changes), React Router (pages).
 - Backend modules stay short: `db.py` (tables, connection), one router file per record type, `seed.py`, `rules.py` (stage probabilities, late and open definitions, stage-change logging).
@@ -85,7 +86,7 @@ REST over JSON. List endpoints return everything, since volumes are small, and t
 - `POST /api/deals/{id}/move` with `{stage, position}`. Sets the stage and probability if the stage changed, sets the close date for Won and Lost, renumbers positions, and logs the `stage_change` activity, all in one transaction. Moving within a column changes only the position.
 - `POST /api/deals` with a stage adds the deal at the end of that column. A stage change made through `PUT` in the edit form goes through the same rule code, so the form and the board behave the same.
 - `GET /api/dashboard` returns all dashboard figures computed on the server, so the page and the tests share one definition.
-- Errors are `{detail}` with status 422 for invalid input and 404 for a missing record. The frontend shows them in the form that caused them.
+- Errors are `{detail}` with status 422 for invalid input and 404 for a missing record. The frontend shows them in the form that caused them. A screen whose data cannot be loaded says so, rather than looking empty.
 
 ### Look and feel
 

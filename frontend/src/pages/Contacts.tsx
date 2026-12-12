@@ -4,6 +4,7 @@ import { useList, useSave } from "../api/hooks";
 import Badge from "../components/Badge";
 import DataTable, { type Col } from "../components/DataTable";
 import DeleteFlow, { type DeleteTarget } from "../components/DeleteFlow";
+import LoadError from "../components/LoadError";
 import PageHeader from "../components/PageHeader";
 import SidePanel from "../components/SidePanel";
 import ContactForm from "../forms/ContactForm";
@@ -40,7 +41,7 @@ export const contactColumns: Col<Contact>[] = [
 
 export default function Contacts() {
   const navigate = useNavigate();
-  const { data = [] } = useList<Contact>("contacts");
+  const { data = [], isLoadingError } = useList<Contact>("contacts");
   const { data: organizations = [] } = useList<Organization>("organizations");
   const save = useSave<Contact>("contacts");
   const [status, setStatus] = useState("");
@@ -48,6 +49,8 @@ export default function Contacts() {
   const [target, setTarget] = useState<DeleteTarget | null>(null);
 
   const shown = status ? data.filter((c) => c.status === status) : data;
+
+  if (isLoadingError) return <LoadError what="the contacts" />;
 
   return (
     <>

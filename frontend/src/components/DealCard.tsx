@@ -35,10 +35,13 @@ export function CardBody({ deal }: { deal: Deal }) {
 }
 
 export default function DealCard({ deal }: { deal: Deal }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: deal.id });
+  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: deal.id });
   return (
     <div
-      ref={setNodeRef}
+      ref={(node) => {
+        setNodeRef(node);
+        setActivatorNodeRef(node); // keys pressed on the link inside the card must not start a drag
+      }}
       className="deal-card"
       data-testid={`card-${deal.id}`}
       style={{ transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.35 : 1 }}
