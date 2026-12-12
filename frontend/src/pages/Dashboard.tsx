@@ -48,7 +48,7 @@ export default function Dashboard() {
 
   return (
     <div className="stack">
-      <header className="page-header">
+      <header className="page-header hello">
         <div>
           <h1>Here is how sales are going.</h1>
           <p className="sub">{formatLongDate(today)}</p>

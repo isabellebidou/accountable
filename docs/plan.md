@@ -77,6 +77,12 @@ Each phase ends with `npm test` passing, a look at the result in Chrome, and a `
 - Brand pass on every screen (colors, type, contrast, empty states, wording). Console sweep. All eight end-to-end specs. The by-hand run from criterion 8. Write the run commands and prerequisites into `docs/STATUS.md`.
 - Done when: every success criterion passes and the by-hand checklist in Proof is ticked.
 
+**Phase 9: small screens (added after the first by-hand look).**
+- Found by hand: on a phone in portrait the dashboard does not fit. The page is wider than the screen (390px screen, 483px page), the side rail keeps its width, the chart panels stay in rows of two and three and are squeezed until text wraps one word per line, and the charts collapse. A second find, on the same screen: the tooltip on the Open pipeline donut was drawn under the centre label and its text was Marigold on white.
+- Below 720px wide: the side rail becomes a bar fixed to the bottom of the screen with the same five icons; the page uses one column with smaller side padding; the tiles, chart panels, follow-ups, recent activity and needs-contact panel stack one under the other, each full width; the page header wraps. Charts keep a readable height and their labels do not overlap. Tables and the pipeline board scroll sideways inside their own panel, never the page.
+- Chart tooltips share one style: above everything else on the page, Midnight text.
+- Done when: `09-small-screen.spec.ts` passes, and the dashboard at 390px wide has been checked by eye against the screenshot.
+
 ## Risks
 
 1. **Dragging is easy to get wrong and hard to test.** Between-column drops, within-column drops, empty columns and the rollback on failure all need to work. Mitigation: keep the reorder logic in `reorder.ts` with unit tests, give dnd-kit a pointer activation distance and a keyboard sensor, and drive the end-to-end test with step-by-step mouse moves.
@@ -90,6 +96,7 @@ Each phase ends with `npm test` passing, a look at the result in Chrome, and a `
 9. **Charts drifting from the mockup.** Recharts defaults look different from the mockup, especially the donut and the funnel. Mitigation: style them in the chart components and compare to the mockup screenshots by eye at the end of phase 7.
 10. **Size.** This is eight phases of work with a lot of screens. Mitigation: phase 3 fixes the patterns once, and later tables reuse them. If time runs short, phases 1 to 6 already give a working CRM with a pipeline, and the dashboard is the last piece.
 11. **Console errors that hide in the details.** A missing favicon, a React key warning or a failed request counts as an error under criterion 8. Mitigation: the console watcher in `helpers.ts` fails any test that sees one, from phase 3 on.
+12. **Layouts only tried at desktop width.** Every screen was checked at 1440px and 1024px, so a phone width was never seen until a person tried it. Mitigation: phase 9, and a test that opens every screen at 390px and fails on sideways scrolling or text that overflows its panel.
 
 ## Proof
 
@@ -130,6 +137,7 @@ Every spec fails on any console error or any request outside localhost.
 | `05-activities.spec.ts` | 5 | Logs a note, call and email with follow-ups on a contact and a deal. Checks the timeline order, edits and deletes an entry, checks the stage-change entry after a drag, and that a stage-change entry cannot be edited. |
 | `06-dashboard.spec.ts` | 6 | Compares the tiles and chart labels with the API's figures. Marks a deal Won and checks revenue and deals won change. Adds a follow-up and sees it as upcoming, then overdue by date, then marks it done and it leaves the list. |
 | `07-look.spec.ts` | 7 | Visits every screen at 1440px and 1024px and checks there is no console error, no sideways scrolling on the page itself, fonts load from the app, and the dashboard has a line chart, a bar chart and a donut. Saves a screenshot of each screen for the by-eye check. |
+| `09-small-screen.spec.ts` | 7 | At 390px wide, portrait: every screen has no sideways page scroll; the navigation is a bar at the bottom with all five links working; on the dashboard the tiles, charts, follow-ups, recent activity and needs-contact panel are each full width and stacked, and no text overflows its panel. Hovering the donut shows a tooltip above the centre label. Saves screenshots. |
 | `08-reset-restart.spec.ts` | 2 | Makes changes, runs the reset command and checks the sample data is back. Restarts the app on the same database file and checks the changes made before the restart are still there. |
 
 ### By hand in Chrome (criterion 8)

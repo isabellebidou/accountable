@@ -3,8 +3,9 @@
 ## Done
 
 - Intent, spec and mockup (mockup 3, icon rail) written.
-- Phases 1 to 8 of `plan.md` built: skeleton, data model and seed, organizations, contacts and deals, activities and timelines, pipeline board, dashboard, polish.
-- `npm test` is green: 66 pytest, 41 Vitest and 29 Playwright tests (Chrome).
+- Phases 1 to 9 of `plan.md` built: skeleton, data model and seed, organizations, contacts and deals, activities and timelines, pipeline board, dashboard, polish, small screens.
+- Small screens (phase 9): below 720px wide the rail is a bottom bar and the dashboard stacks in one column. The donut tooltip now sits above its centre label (all chart tooltips share `TOOLTIP` in `charts/shared.ts`).
+- `npm test` is green: 66 pytest, 41 Vitest and 34 Playwright tests (Chrome).
 
 ## Still to do
 

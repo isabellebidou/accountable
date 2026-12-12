@@ -1,7 +1,7 @@
 import { Area, AreaChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { compactMoney, formatMoney } from "../lib/format";
 import type { MonthFigures } from "../types";
-import { AXIS, GRID, INK, VALUE_LABEL, monthName, monthYear } from "./shared";
+import { AXIS, GRID, INK, VALUE_LABEL, monthName, monthYear, TOOLTIP } from "./shared";
 
 export default function RevenueLine({ months }: { months: MonthFigures[] }) {
   const data = months.map((m) => ({ ...m, name: monthName(m.month) }));
@@ -22,7 +22,7 @@ export default function RevenueLine({ months }: { months: MonthFigures[] }) {
           <Tooltip
             formatter={(v) => [formatMoney(Number(v)), "Revenue won"]}
             labelFormatter={(_l, items) => monthYear(items?.[0]?.payload?.month ?? "")}
-            contentStyle={{ borderRadius: 10, border: 0, boxShadow: "0 4px 16px rgba(7,59,76,.18)" }}
+            {...TOOLTIP}
           />
           <Area
             type="monotone"

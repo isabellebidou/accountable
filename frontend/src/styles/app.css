@@ -64,9 +64,13 @@ main {
 }
 .page-header h1 {
   font-family: var(--font-serif);
-  font-size: 38px;
+  font-size: 40px;
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.05;
+}
+.page-header.hello h1 {
+  font-size: 44px;
+  letter-spacing: -0.01em;
 }
 .page-header .sub {
   color: var(--mute);
@@ -533,9 +537,9 @@ ul.timeline li {
   gap: 8px;
 }
 .col-title i {
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
 }
 .col-count {
   margin-left: auto;
@@ -641,18 +645,18 @@ ul.timeline li {
   gap: 18px;
 }
 .tile {
-  border-radius: 14px;
+  border-radius: 20px;
   padding: 22px 24px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 8px;
-  font-size: 13.5px;
-}
-.tile {
-  font-weight: 600; /* small text on the Cerulean tile must be bold */
+  min-height: 132px;
+  font-size: 13px;
+  font-weight: 500;
 }
 .tile b {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 700;
 }
 .tile-figure {
@@ -797,4 +801,62 @@ ul.feed li {
 }
 .facts {
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+/* Phones in portrait: the rail becomes a bottom bar and everything stacks in one column */
+@media (max-width: 720px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rail {
+    position: fixed;
+    inset: auto 0 0 0;
+    height: auto;
+    padding: 0 12px 12px;
+    z-index: 20;
+  }
+  .rail-inner {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 8px 10px;
+    border-radius: 20px;
+  }
+  .rail .mark {
+    display: none;
+  }
+  .nav {
+    flex-direction: row;
+    gap: 6px;
+    width: 100%;
+    justify-content: space-around;
+  }
+  main {
+    padding: 22px 16px 104px;
+  }
+  .page-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .page-header h1,
+  .page-header.hello h1 {
+    font-size: 34px;
+  }
+  .tiles,
+  .dash-row.thirds,
+  .dash-row.wide-left,
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    min-height: 0;
+  }
+  .tile-figure {
+    font-size: 26px;
+  }
+  .scroll-panel ul.feed {
+    max-height: none;
+  }
+  .board-head {
+    flex-wrap: wrap;
+  }
 }

@@ -3,7 +3,7 @@ import { STAGE_DOT } from "../components/Badge";
 import Money from "../components/Money";
 import { compactMoney, formatMoney } from "../lib/format";
 import type { StageFigures } from "../types";
-import { INK } from "./shared";
+import { INK, TOOLTIP } from "./shared";
 
 export default function PipelineDonut({ stages, total }: { stages: StageFigures[]; total: number }) {
   const data = stages.filter((s) => s.value > 0);
@@ -17,7 +17,7 @@ export default function PipelineDonut({ stages, total }: { stages: StageFigures[
                 <Cell key={s.stage} fill={STAGE_DOT[s.stage]} />
               ))}
             </Pie>
-            <Tooltip formatter={(v, name) => [formatMoney(Number(v)), String(name)]} contentStyle={{ borderRadius: 10, border: 0, boxShadow: "0 4px 16px rgba(7,59,76,.18)" }} />
+            <Tooltip formatter={(v, name) => [formatMoney(Number(v)), String(name)]} {...TOOLTIP} />
           </PieChart>
         </ResponsiveContainer>
         <div className="donut-centre">
