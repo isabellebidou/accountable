@@ -7,10 +7,16 @@
 - Small screens (phase 9): below 720px wide the rail is a bottom bar and the dashboard stacks in one column. The donut tooltip now sits above its centre label (all chart tooltips share `TOOLTIP` in `charts/shared.ts`).
 - Review fixes: activity edits keep their record and done state; moving a contact clears them from the old organization's deals; closed deals keep their close date; a typed probability is kept and checked; the pipeline works from the keyboard; screens say when data cannot be loaded; deal values are capped; the API answers only to local host names.
 - `npm test` is green: 73 pytest, 44 Vitest and 40 Playwright tests (Chrome).
+- The by-hand run in Chrome (success criterion 8), checklist below.
 
-## Still to do
+## Ideas for later
 
-- The by-hand run in Chrome (success criterion 8). It needs a person. Checklist below, not yet ticked.
+- Log in to see the data, and log out.
+- Teams, each with its own users.
+- Each team has at least one team leader or admin who can add users.
+- Data (organizations, contacts, deals and the rest) is confidential: only users in the owning team can access it.
+- Users can export organizations and contacts to CSV and Excel.
+- Admins can bulk import teams or users, organizations and contacts.
 
 ## How to run
 
@@ -43,7 +49,7 @@ Run `npm run seed`, then `npm run dev`, open the app with the console open.
 - Brand colors are fills only. Text uses the darkened colors in `spec.md`. Fonts come from `@fontsource`, so the app works offline.
 - Stage changes are stored as `stage_change` activities. The funnel counts a deal toward every stage up to its current one, Lost excluded.
 - The browser never works out "today" or "late" on its own: the backend sends `late`, `overdue` and `today`.
-- Pipeline drag and drop uses dnd-kit with pointer-based collision detection. Using `closestCorners` made a card flip between two columns forever (Maximum update depth); keep the pointer-only detection in `Pipeline.tsx`.
+- Pipeline drag and drop uses dnd-kit with pointer-based collision detection. Using `closestCorners` made a card flip between two columns forever (Maximum update depth); keep the pointer-only detection for mouse and touch in `Pipeline.tsx` (`closestCorners` is used for keyboard drags only).
 - TanStack Table is v9 (`useTable`, explicit features); `DataTable.tsx` wraps it so pages only describe columns.
 - Vite 8 refuses a second dev server in the same project; the end-to-end config passes `--bypass-lock` so `npm test` works while `npm run dev` is running.
 - The plan's `docs/spec.md` got the timeline endpoints and the follow-up done endpoint added.
