@@ -1,0 +1,16 @@
+{
+  "name": "accountable",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "e2e"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000\" \"npm run dev -w frontend\"",
+    "test": "uv run pytest -q && npm test -w frontend && npm test -w e2e",
+    "seed": "uv run python -m backend.seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

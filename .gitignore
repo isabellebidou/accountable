@@ -77,3 +77,6 @@ Thumbs.db
 logs/
 *.log
 tmp/
+
+data/
+e2e/screenshots/

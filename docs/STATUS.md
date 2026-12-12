@@ -2,37 +2,46 @@
 
 ## Done
 
-- Intent written and clarified in `intent.md` (scope, deletion rules, stage probabilities, required fields, browser, success criteria).
-- Spec written in `spec.md`: concerns with decisions, requirements, design and build order.
+- Intent, spec and mockup (mockup 3, icon rail) written.
+- Phases 1 to 8 of `plan.md` built: skeleton, data model and seed, organizations, contacts and deals, activities and timelines, pipeline board, dashboard, polish.
+- `npm test` is green: 66 pytest, 41 Vitest and 29 Playwright tests (Chrome).
 
-## In progress
+## Still to do
 
-- Project started; no application code yet.
-
-- Three dashboard and pipeline mockups made in `mockups/`. Mockup 3 (icon rail, editorial) is chosen, and `spec.md` is updated to match.
-
-## Next
-
-Build in this order, checking each step before the next (details in `spec.md`):
-
-1. Repo skeleton: npm workspace, FastAPI app, Vite app, `npm run dev`, `npm test` with one test per layer.
-2. Data model, rules, sample data and `npm run seed`.
-3. Organizations end to end, as the pattern for the rest.
-4. Contacts, then Deals, with the "Needs contact" flag and late marking.
-5. Activities and timelines, including stage-change entries.
-6. Pipeline board.
-7. Dashboard.
-8. Brand polish, end-to-end tests for each success criterion, and a hand run in Chrome.
+- The by-hand run in Chrome (success criterion 8). It needs a person. Checklist below, not yet ticked.
 
 ## How to run
 
-Not available yet. Once the skeleton exists: `npm run dev` starts the app, `npm run seed` resets the sample data, `npm test` runs all tests. It needs Node.js 24 or later, `uv` with Python 3.12, and Google Chrome for the end-to-end tests.
+Prerequisites: Node.js 24 or later, `uv` with Python 3.12, and Google Chrome (for the end-to-end tests only).
 
-## Decisions to carry into the build
+```
+npm install      # once
+npm run dev      # starts the backend and the frontend, then open http://localhost:5173
+npm run seed     # resets the database to the sample data
+npm test         # pytest, Vitest and Playwright; needs nothing else running
+```
 
-- Deleting a contact keeps its deals but leaves them without a main contact. Any deal without a main contact is flagged "Needs contact" (table, pipeline card, dashboard) until a person assigns one.
-- Fonts are installed as npm packages so the app works offline.
-- Brand colors are fills only. Text uses the darkened colors in `spec.md`.
-- Stage changes are stored as system activities of type `stage_change`.
-- The funnel counts a deal toward every stage up to its current one, Lost excluded.
-- Sample data dates are relative to the day the seed runs.
+- The database is `data/accountable.db`. It is created and filled with sample data on the first start. Set `ACCOUNTABLE_DB` to use another file.
+- Sample dates are relative to the day the seed runs. `ACCOUNTABLE_TODAY=YYYY-MM-DD` fixes the date the backend treats as today (the end-to-end tests use it).
+- The end-to-end tests use `data/e2e.db` and `data/e2e-restart.db`, on their own ports (5273, 8765, 8766), and never touch `accountable.db`. They save screenshots of every screen to `e2e/screenshots/`.
+- Only tried on this Mac. Windows and Linux are untested.
+
+## By-hand checklist (criterion 8)
+
+Run `npm run seed`, then `npm run dev`, open the app with the console open.
+
+- [ ] Start with the one documented command and land on the dashboard.
+- [ ] Use every section and every action in `intent.md` the way a salesperson would.
+- [ ] Compare each screen with the mockup and the brand by eye (`e2e/screenshots/` has them all).
+- [ ] No errors in the console on any screen.
+
+## Notes for whoever continues
+
+- Deleting a contact keeps its deals but leaves them without a main contact. Any deal without one is flagged "Needs contact" in the table, on the card and on the dashboard.
+- Brand colors are fills only. Text uses the darkened colors in `spec.md`. Fonts come from `@fontsource`, so the app works offline.
+- Stage changes are stored as `stage_change` activities. The funnel counts a deal toward every stage up to its current one, Lost excluded.
+- The browser never works out "today" or "late" on its own: the backend sends `late`, `overdue` and `today`.
+- Pipeline drag and drop uses dnd-kit with pointer-based collision detection. Using `closestCorners` made a card flip between two columns forever (Maximum update depth); keep the pointer-only detection in `Pipeline.tsx`.
+- TanStack Table is v9 (`useTable`, explicit features); `DataTable.tsx` wraps it so pages only describe columns.
+- Vite 8 refuses a second dev server in the same project; the end-to-end config passes `--bypass-lock` so `npm test` works while `npm run dev` is running.
+- The plan's `docs/spec.md` got the timeline endpoints and the follow-up done endpoint added.

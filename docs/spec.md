@@ -80,6 +80,8 @@ REST over JSON. List endpoints return everything, since volumes are small, and t
 
 - `GET/POST /api/organizations`, `GET/PUT/DELETE /api/organizations/{id}`. Same for `contacts`, `deals` and `activities`.
 - `GET /api/{record}/{id}/impact` returns the counts for the delete confirmation.
+- `GET /api/contacts/{id}/timeline` and `GET /api/deals/{id}/timeline` return activities newest first, each with the name of its deal when it has one. A contact's timeline also includes activities on the deals where they are the main contact.
+- `PATCH /api/activities/{id}/done` with `{done}` marks a follow-up done or not done.
 - `POST /api/deals/{id}/move` with `{stage, position}`. Sets the stage and probability if the stage changed, sets the close date for Won and Lost, renumbers positions, and logs the `stage_change` activity, all in one transaction. Moving within a column changes only the position.
 - `POST /api/deals` with a stage adds the deal at the end of that column. A stage change made through `PUT` in the edit form goes through the same rule code, so the form and the board behave the same.
 - `GET /api/dashboard` returns all dashboard figures computed on the server, so the page and the tests share one definition.
