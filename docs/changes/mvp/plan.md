@@ -1,6 +1,6 @@
 # Plan: the Accountable MVP
 
-How to build what `docs/intent.md` asks for and `docs/spec.md` designs. No code exists yet, so every file below is new unless marked changed. `README.md` and `course/` are not touched.
+How to build what `docs/changes/mvp/intent.md` asks for and `docs/spec.md` designs. No code exists yet, so every file below is new unless marked changed. `README.md` and `course/` are not touched.
 
 ## Files that change
 
