@@ -2,6 +2,7 @@
 
 ## Done
 
+- `docs/IMPROVE.md` added: the steps for improving the harness at Deploy, linked from `AGENTS.md`.
 - CI added (`.github/workflows/ci.yml`): every branch push scans for secrets, then runs `npm run check`, and uploads the Playwright report on failure. Not yet run on GitHub.
 - Hooks added: a lefthook pre-commit hook, and two Claude Code hooks (quick checks at the end of a turn, no edits to `.env`).
 - Docs reorganized: `spec.md` describes the product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`.

@@ -14,6 +14,8 @@ Update `docs/spec.md` when a change alters what the product does
 
 Update `docs/STATUS.md` when you finish a piece of work
 
+Follow `docs/IMPROVE.md` at Deploy, after the review fixes and before the merge
+
 ## Testing
 
 Run `npm run check` before finishing any piece of work. It runs format, lint, complexity, type and secret checks, then `npm test`. `npm run check:quick` is the same without the end-to-end tests, and `npm run format` fixes formatting. Don't weaken a rule to make a check pass; if a rule doesn't suit, ask first.
