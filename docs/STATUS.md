@@ -2,6 +2,7 @@
 
 ## Done
 
+- CI added (`.github/workflows/ci.yml`): every branch push scans for secrets, then runs `npm run check`, and uploads the Playwright report on failure. Not yet run on GitHub.
 - Hooks added: a lefthook pre-commit hook, and two Claude Code hooks (quick checks at the end of a turn, no edits to `.env`).
 - Docs reorganized: `spec.md` describes the product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`.
 - `npm run check` added: formatting, lint, complexity, types, secrets and tests with 80% unit coverage.
