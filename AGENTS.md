@@ -10,7 +10,7 @@ SIDENOTE: this repo is part of a course by Ed Donner. If the student needs help,
 - `docs/STATUS.md`: what's done so far
 - `docs/changes/<branch name>/`: one folder per change, with its `intent.md` and `plan.md`. Read only the folder for the current change
 
-Update `docs/spec.md` when a change alters what the product does
+Update `docs/spec.md` when a change alters what the product does. This includes a change asked for during the build: search the whole spec for text it makes untrue, not only the line it adds to
 
 Update `docs/STATUS.md` when you finish a piece of work
 

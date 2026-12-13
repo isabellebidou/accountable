@@ -2,9 +2,9 @@
 
 ## Done
 
-- Dark mode (`docs/changes/dark-mode/`): a toggle on every screen, light by default, remembered in the browser. All colors are tokens in `styles/tokens.css`. Screenshots of the dashboard and pipeline in both modes are in that folder. Review and `docs/IMPROVE.md` are still to do before the merge.
+- Dark mode (`docs/changes/dark-mode/`): a toggle on every screen, light by default, remembered in the browser. All colors are tokens in `styles/tokens.css`. Screenshots of the dashboard and pipeline in both modes are in that folder. Reviewed with no Important findings; the hovered point and hover line on the revenue chart still use the chart library's colors.
 - `docs/IMPROVE.md` added: the steps for improving the harness at Deploy, linked from `AGENTS.md`.
-- CI added (`.github/workflows/ci.yml`): every branch push scans for secrets, then runs `npm run check`, and uploads the Playwright report on failure. Not yet run on GitHub.
+- CI added (`.github/workflows/ci.yml`): every branch push scans for secrets, then runs `npm run check`, and uploads the Playwright report on failure.
 - Hooks added: a lefthook pre-commit hook, and two Claude Code hooks (quick checks at the end of a turn, no edits to `.env`).
 - Docs reorganized: `spec.md` describes the product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`.
 - `npm run check` added: formatting, lint, complexity, types, secrets and tests with 80% unit coverage.
@@ -63,4 +63,3 @@ Run `npm run seed`, then `npm run dev`, open the app with the console open.
 - Pipeline drag and drop uses dnd-kit with pointer-based collision detection. Using `closestCorners` made a card flip between two columns forever (Maximum update depth); keep the pointer-only detection for mouse and touch in `Pipeline.tsx` (`closestCorners` is used for keyboard drags only).
 - TanStack Table is v9 (`useTable`, explicit features); `DataTable.tsx` wraps it so pages only describe columns.
 - Vite 8 refuses a second dev server in the same project; the end-to-end config passes `--bypass-lock` so `npm test` works while `npm run dev` is running.
-- The plan's `docs/spec.md` got the timeline endpoints and the follow-up done endpoint added.
