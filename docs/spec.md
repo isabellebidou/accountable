@@ -12,7 +12,7 @@ Accountable is a sales CRM for one person, running on their own computer. It is 
 
 - One salesperson uses it every day. A few hundred records of each type is the most it needs to handle, so tables have no pagination.
 - No other systems are involved.
-- It has no sign-in, user accounts or several users; no dark mode; no AI features; no email, calendar or phone integrations; no currency but US dollars; no reports beyond the dashboard; no tags or custom fields; no changing the pipeline stages; no importing or exporting data.
+- It has no sign-in, user accounts or several users; no AI features; no email, calendar or phone integrations; no currency but US dollars; no reports beyond the dashboard; no tags or custom fields; no changing the pipeline stages; no importing or exporting data.
 
 ## Records and rules
 
@@ -88,7 +88,7 @@ In the deal form the main contact list holds only the chosen organization's cont
 
 A headline, "Here is how sales are going.", and the date. Then four stat tiles: revenue won (Sea Green), open pipeline with the number of open deals (Marigold), expected revenue (Coral) and deals won (Cerulean, white text). Revenue won and deals won cover the current month and the five before it. A won deal counts in the month of its close date.
 
-- **Revenue won by month**: line chart, Midnight line with a pale fill, value labels and a tooltip.
+- **Revenue won by month**: line chart, ink line with a faint fill, value labels and a tooltip.
 - **Open pipeline**: donut of open value by stage, with the total in the middle and a legend of each stage's value.
 - **Deals won by month**: bar chart, Coral bars, each labelled with its count.
 - **Sales funnel**: columns for New to Won. Each shows the value of deals now at that stage or any later one, Lost left out, because the path a deal took is not used.
@@ -98,19 +98,26 @@ A headline, "Here is how sales are going.", and the date. Then four stat tiles: 
 
 All figures are worked out by the server and update after any change.
 
+### Light and dark mode
+
+Every screen has a toggle that switches between light and dark mode. It sits at the foot of the icon rail (in the bottom bar on phones), shows a sun or moon icon, and is named by tooltip and accessible label. Light is the default. The choice is remembered in the browser, so it survives a reload and a restart. The device's own dark mode setting is not followed.
+
+The mode covers everything: screens, side panel, dialogs, form errors and other messages, charts and tooltips.
+
 ## Look and feel
 
 The brand guidelines take priority over general design guidance. The layout follows mockup 3 (`docs/mockups/mockup-3-editorial.html`).
 
 - **Type.** Instrument Sans for text. Instrument Serif for page titles. JetBrains Mono for numbers, money and dates. Base size 15px, table text 14px.
-- **Color.** Page `#F0F4F5`, white panels with rounded corners, a soft shadow and no outline. Ink is Midnight `#073B4C`. The primary button is Sea Green with Midnight text, other buttons are white, and the delete confirmation button is Raspberry with white bold text.
-- **Color as text.** Sea Green, Marigold and Coral are too light to use as text on white, so they are fills only. Text that carries green, amber, coral or red meaning uses `#067A5E`, `#8A5A00`, `#B4452A` or `#C42A53`. The small note on the Cerulean tile is 13px white, which is low contrast.
-- **Stages.** New Sea Green, Qualified Marigold, Proposal Coral, Negotiation Cerulean, Won Midnight, Lost grey `#8DA2A9`. Badges use a tinted fill with Midnight text and a colored dot. Contact statuses use the same fills: lead Coral, qualified Marigold, customer Sea Green. Raspberry is kept for alerts (late, overdue, needs contact), so a stage never looks like a warning.
-- **Charts.** Labels where they fit, no 3D, no gradient fills, pale gridlines, 12px Midnight axis text. Color is never the only way to tell series apart. Tooltips have Midnight text and sit above everything else.
+- **Color.** Colors are defined once, as tokens with a light and a dark value. In light mode the page is `#F0F4F5`, panels are white and ink is Midnight `#073B4C`. In dark mode the page is `#04232E`, panels, cards, the icon rail, side panel and dialogs are black, and ink is Sea Mist `#CDD8DB`. In both, panels have rounded corners, a soft shadow and no outline. In both modes the primary button is Sea Green with Midnight text, other buttons take the panel color with ink text, and the delete confirmation button is Raspberry (darker in dark mode, see below) with white bold text.
+- **Color as text.** Sea Green, Marigold and Coral are too light to use as text on white, so there they are fills only. In light mode, text that carries green, amber, coral or red meaning uses `#067A5E`, `#8A5A00`, `#B4452A` or `#C42A53`; dark mode uses lighter shades of the same four. Fills that carry Midnight or white text (tiles, buttons, the Accountable mark) look the same in both modes, except the two with white text: in dark mode the Cerulean tile is `#0B6A8A` and the delete confirmation button is `#C42A53`.
+- **Contrast.** Text in dark mode meets WCAG AA: 4.5:1 for normal text and 3:1 for large text. The small note on the Cerulean tile is 13px white, which is low contrast in light mode only.
+- **Stages.** New Sea Green, Qualified Marigold, Proposal Coral, Negotiation Cerulean, Won Midnight (Sea Mist in dark mode), Lost grey `#8DA2A9`. Badges use a tinted fill with ink text and a colored dot; in dark mode the tints, including those of the pipeline columns, are dark. Contact statuses use the same fills: lead Coral, qualified Marigold, customer Sea Green. Raspberry is kept for alerts (late, overdue, needs contact), so a stage never looks like a warning.
+- **Charts.** Labels where they fit, no 3D, no gradient fills, faint gridlines, 12px ink axis text. Color is never the only way to tell series apart. Tooltips have the panel color with ink text and sit above everything else.
 - **Money** always carries its currency: "$48,000 USD" in tables, cards and totals, "$48k" on charts, which say "USD" alongside.
 - **Tone.** Plain business English, short labels, no exclamation marks. Empty states say what to do.
-- **Navigation.** A floating icon rail on the left with the Accountable mark and an icon for each section, named by tooltip and accessible label.
-- **Screen sizes.** Light mode only. Designed for 1280px and up; 1024px works. Below 720px (phones) the rail becomes a bottom bar, the page is one column, and tables and the board scroll inside their own panel.
+- **Navigation.** A floating icon rail on the left with the Accountable mark, an icon for each section, named by tooltip and accessible label, and the mode toggle. The current section has an ink fill with its icon in the panel color.
+- **Screen sizes.** Designed for 1280px and up; 1024px works. Below 720px (phones) the rail becomes a bottom bar, the page is one column, and tables and the board scroll inside their own panel.
 
 ## Design
 
@@ -157,6 +164,6 @@ Written by `backend/seed.py` on the first start, and by `npm run seed`, with dat
 
 - pytest (`backend/tests/`): rules, records, deletes, moves, activities, dashboard figures, sample data.
 - Vitest (beside the code in `frontend/src/`): formatting, totals, funnel, reordering, tables, forms, delete messages.
-- Playwright (`e2e/tests/`), in installed Chrome, on its own ports and database files: starting, records, links and flags, pipeline, activities, dashboard, look, reset and restart, small screens, server errors.
+- Playwright (`e2e/tests/`), in installed Chrome, on its own ports and database files: starting, records, links and flags, pipeline, activities, dashboard, look, reset and restart, light and dark mode, small screens, server errors.
 - `npm run check` also runs Prettier, ESLint (recommended JavaScript, TypeScript, React Hooks and accessibility rules) and `tsc` on the frontend; `ruff format`, `ruff check` and `ty` on the backend; and gitleaks on the history and the working folder, allowing `.env`. A function's cyclomatic complexity is at most 15. Backend and frontend unit test coverage is at least 80%.
 - Passing tests is not enough. A change is also used in a real browser, with each screen checked by eye and no errors in the console.

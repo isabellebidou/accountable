@@ -13,7 +13,7 @@ A dark mode with a toggle on every page, across every section.
 - Light mode stays the default, and the app remembers the choice.
 - Light mode looks exactly as it does today, apart from the toggle.
 - Colors stay in one place, as tokens, with no scattered overrides.
-- Text in dark mode meets WCAG AA: 4.5:1 for normal text, 3:1 for large text. The one exception is the 13px white note on the Cerulean tile, which stays as in light mode.
+- Text in dark mode meets WCAG AA: 4.5:1 for normal text, 3:1 for large text. No exceptions: in dark mode the Cerulean tile is `#0B6A8A` and the delete confirmation button is `#C42A53`, so their white text passes.
 - Dark mode surfaces follow the brand skill: page `#04232E`, black panels and cards (side panel and dialogs included), Sea Mist `#CDD8DB` text.
 - Where Midnight marks data (the Won stage and the revenue line), dark mode uses Sea Mist. The other stage colors stay the same.
 - Charts, dialogs and messages follow the mode too.
