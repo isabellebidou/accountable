@@ -1,4 +1,12 @@
-import { compactMoney, daysBetween, formatDate, formatLongDate, formatMoney, formatShortDate, plural } from "./format";
+import {
+  compactMoney,
+  daysBetween,
+  formatDate,
+  formatLongDate,
+  formatMoney,
+  formatShortDate,
+  plural,
+} from "./format";
 
 test("full money carries USD", () => {
   expect(formatMoney(48000)).toBe("$48,000 USD");

@@ -11,7 +11,11 @@ const ZERO: Totals = { count: 0, value: 0, expected: 0 };
 
 function sum(deals: Deal[]): Totals {
   return deals.reduce(
-    (t, d) => ({ count: t.count + 1, value: t.value + d.value, expected: t.expected + (d.value * d.probability) / 100 }),
+    (t, d) => ({
+      count: t.count + 1,
+      value: t.value + d.value,
+      expected: t.expected + (d.value * d.probability) / 100,
+    }),
     ZERO,
   );
 }

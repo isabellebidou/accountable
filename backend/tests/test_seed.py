@@ -32,8 +32,12 @@ def test_counts_and_coverage(engine):
     assert statuses == {"lead", "qualified", "customer"}
     for stage in ("New", "Qualified", "Proposal", "Negotiation", "Won", "Lost"):
         assert sum(d["stage"] == stage for d in deals) >= 3
-    late = [d for d in deals if d["stage"] in ("New", "Qualified", "Proposal", "Negotiation")
-            and d["close_date"] < TODAY]
+    late = [
+        d
+        for d in deals
+        if d["stage"] in ("New", "Qualified", "Proposal", "Negotiation")
+        and d["close_date"] < TODAY
+    ]
     assert len(late) >= 3
     assert any(d["contact_id"] is None for d in deals)
     follow = [a for a in acts if a["follow_up_date"] and not a["done"]]
@@ -59,7 +63,11 @@ def test_same_shape_twice_and_reset_replaces_edits(engine):
 def test_seed_uses_relative_dates(engine):
     seed.seed(engine, date(2030, 6, 1))
     with engine.connect() as conn:
-        won = conn.execute(select(db.deals.c.close_date).where(db.deals.c.stage == "Won")).scalars().all()
+        won = (
+            conn.execute(select(db.deals.c.close_date).where(db.deals.c.stage == "Won"))
+            .scalars()
+            .all()
+        )
     assert all(d.year >= 2029 for d in won)
 
 

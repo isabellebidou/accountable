@@ -54,7 +54,15 @@ interface Props<T> {
 }
 
 export default function DataTable<T extends RowData>({
-  data, columns, noun, emptyMessage, onAdd, onEdit, onDelete, onRowClick, filters,
+  data,
+  columns,
+  noun,
+  emptyMessage,
+  onAdd,
+  onEdit,
+  onDelete,
+  onRowClick,
+  filters,
 }: Props<T>) {
   const [query, setQuery] = useState("");
 
@@ -64,7 +72,10 @@ export default function DataTable<T extends RowData>({
       helper.accessor((row: T) => c.value(row) ?? undefined, {
         id: c.id,
         header: c.header,
-        cell: (ctx) => (c.render ? c.render(ctx.row.original as T) : String(ctx.getValue() ?? "")),
+        cell: (ctx) =>
+          c.render
+            ? c.render(ctx.row.original as T)
+            : String(ctx.getValue() ?? ""),
         sortFn: c.numeric ? "basic" : "text",
         sortUndefined: "last",
       }),
@@ -77,7 +88,8 @@ export default function DataTable<T extends RowData>({
     columns: defs as unknown as ColumnDef<typeof features, RowData>[],
     data: data as RowData[],
     globalFilterFn: "includesString",
-    getColumnCanGlobalFilter: (column) => columns.find((c) => c.id === column.id)?.search !== false,
+    getColumnCanGlobalFilter: (column) =>
+      columns.find((c) => c.id === column.id)?.search !== false,
   });
 
   const numeric = new Set(columns.filter((c) => c.numeric).map((c) => c.id));
@@ -111,7 +123,9 @@ export default function DataTable<T extends RowData>({
       </div>
 
       {rows.length === 0 ? (
-        <EmptyState>{data.length === 0 ? emptyMessage : "Nothing matches your search."}</EmptyState>
+        <EmptyState>
+          {data.length === 0 ? emptyMessage : "Nothing matches your search."}
+        </EmptyState>
       ) : (
         <div className="table-wrap">
           <table className="data">
@@ -124,7 +138,13 @@ export default function DataTable<T extends RowData>({
                       <th
                         key={h.id}
                         className={numeric.has(h.column.id) ? "num" : undefined}
-                        aria-sort={dir === "asc" ? "ascending" : dir === "desc" ? "descending" : "none"}
+                        aria-sort={
+                          dir === "asc"
+                            ? "ascending"
+                            : dir === "desc"
+                              ? "descending"
+                              : "none"
+                        }
                       >
                         <button onClick={h.column.getToggleSortingHandler()}>
                           <table.FlexRender header={h} />
@@ -144,23 +164,42 @@ export default function DataTable<T extends RowData>({
                   key={row.id}
                   onClick={(e) => {
                     // links and buttons inside the row do their own thing
-                    if (!(e.target as HTMLElement).closest("a, button")) onRowClick?.(row.original as T);
+                    if (!(e.target as HTMLElement).closest("a, button"))
+                      onRowClick?.(row.original as T);
                   }}
                 >
                   {row.getAllCells().map((cell) => (
-                    <td key={cell.id} className={numeric.has(cell.column.id) ? "num" : undefined}>
+                    <td
+                      key={cell.id}
+                      className={
+                        numeric.has(cell.column.id) ? "num" : undefined
+                      }
+                    >
                       <table.FlexRender cell={cell} />
                     </td>
                   ))}
                   {hasActions && (
-                    <td className="actions" onClick={(e) => e.stopPropagation()}>
+                    <td
+                      className="actions"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       {onEdit && (
-                        <button className="icon-btn" aria-label={`Edit ${noun}`} title="Edit" onClick={() => onEdit(row.original as T)}>
+                        <button
+                          className="icon-btn"
+                          aria-label={`Edit ${noun}`}
+                          title="Edit"
+                          onClick={() => onEdit(row.original as T)}
+                        >
                           <Pencil size={16} />
                         </button>
                       )}
                       {onDelete && (
-                        <button className="icon-btn danger" aria-label={`Delete ${noun}`} title="Delete" onClick={() => onDelete(row.original as T)}>
+                        <button
+                          className="icon-btn danger"
+                          aria-label={`Delete ${noun}`}
+                          title="Delete"
+                          onClick={() => onDelete(row.original as T)}
+                        >
                           <Trash2 size={16} />
                         </button>
                       )}

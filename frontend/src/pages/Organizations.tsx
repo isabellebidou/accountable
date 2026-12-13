@@ -22,8 +22,20 @@ const columns: Col<Organization>[] = [
   },
   { id: "industry", header: "Industry", value: (o) => o.industry },
   { id: "website", header: "Website", value: (o) => o.website },
-  { id: "contacts", header: "Contacts", value: (o) => o.contact_count, numeric: true, render: (o) => <span className="mono">{o.contact_count}</span> },
-  { id: "deals", header: "Open deals", value: (o) => o.open_deal_count, numeric: true, render: (o) => <span className="mono">{o.open_deal_count}</span> },
+  {
+    id: "contacts",
+    header: "Contacts",
+    value: (o) => o.contact_count,
+    numeric: true,
+    render: (o) => <span className="mono">{o.contact_count}</span>,
+  },
+  {
+    id: "deals",
+    header: "Open deals",
+    value: (o) => o.open_deal_count,
+    numeric: true,
+    render: (o) => <span className="mono">{o.open_deal_count}</span>,
+  },
 ];
 
 export default function Organizations() {
@@ -37,7 +49,10 @@ export default function Organizations() {
 
   return (
     <>
-      <PageHeader title="Organizations" subtitle="The companies we do business with." />
+      <PageHeader
+        title="Organizations"
+        subtitle="The companies we do business with."
+      />
       <DataTable
         data={data}
         columns={columns}
@@ -49,7 +64,10 @@ export default function Organizations() {
         onRowClick={(o) => navigate(`/organizations/${o.id}`)}
       />
       {panel && (
-        <SidePanel title={panel.record ? "Edit organization" : "Add organization"} onClose={() => setPanel(null)}>
+        <SidePanel
+          title={panel.record ? "Edit organization" : "Add organization"}
+          onClose={() => setPanel(null)}
+        >
           <OrganizationForm
             initial={panel.record}
             onCancel={() => setPanel(null)}
@@ -60,7 +78,12 @@ export default function Organizations() {
           />
         </SidePanel>
       )}
-      <DeleteFlow resource="organizations" kind="organization" target={target} onClose={() => setTarget(null)} />
+      <DeleteFlow
+        resource="organizations"
+        kind="organization"
+        target={target}
+        onClose={() => setTarget(null)}
+      />
     </>
   );
 }

@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+# .env holds local secrets and is git-ignored, so it is never committed
+[[allowlists]]
+paths = ['''^\.env$''']

@@ -7,16 +7,31 @@ from backend import rules
 TODAY = date(2027, 1, 15)
 
 
-@pytest.mark.parametrize("stage,expected", [
-    ("New", 10), ("Qualified", 25), ("Proposal", 50), ("Negotiation", 75), ("Won", 100), ("Lost", 0),
-])
+@pytest.mark.parametrize(
+    "stage,expected",
+    [
+        ("New", 10),
+        ("Qualified", 25),
+        ("Proposal", 50),
+        ("Negotiation", 75),
+        ("Won", 100),
+        ("Lost", 0),
+    ],
+)
 def test_probability_per_stage(stage, expected):
     assert rules.PROBABILITY[stage] == expected
     assert rules.apply_stage(None, stage, None, None, TODAY)[0] == expected
 
 
 def test_open_stages():
-    assert [rules.is_open(s) for s in rules.STAGES] == [True, True, True, True, False, False]
+    assert [rules.is_open(s) for s in rules.STAGES] == [
+        True,
+        True,
+        True,
+        True,
+        False,
+        False,
+    ]
 
 
 def test_late():
@@ -51,7 +66,10 @@ def test_hand_set_probability_survives_same_stage_and_resets_on_change():
 
 
 def test_stage_change_text():
-    assert rules.stage_change_text("Proposal", "Negotiation") == "Moved from Proposal to Negotiation"
+    assert (
+        rules.stage_change_text("Proposal", "Negotiation")
+        == "Moved from Proposal to Negotiation"
+    )
 
 
 def test_overdue_follow_up():

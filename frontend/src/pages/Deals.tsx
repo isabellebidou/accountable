@@ -51,9 +51,26 @@ export const dealColumns: Col<Deal>[] = [
         </Link>
       ),
   },
-  { id: "stage", header: "Stage", value: (d) => d.stage, render: (d) => <Badge value={d.stage} /> },
-  { id: "value", header: "Value", value: (d) => d.value, numeric: true, render: (d) => <Money value={d.value} /> },
-  { id: "probability", header: "Probability", value: (d) => d.probability, numeric: true, render: (d) => <span className="mono">{d.probability}%</span> },
+  {
+    id: "stage",
+    header: "Stage",
+    value: (d) => d.stage,
+    render: (d) => <Badge value={d.stage} />,
+  },
+  {
+    id: "value",
+    header: "Value",
+    value: (d) => d.value,
+    numeric: true,
+    render: (d) => <Money value={d.value} />,
+  },
+  {
+    id: "probability",
+    header: "Probability",
+    value: (d) => d.probability,
+    numeric: true,
+    render: (d) => <span className="mono">{d.probability}%</span>,
+  },
   {
     id: "close",
     header: "Close date",
@@ -61,7 +78,12 @@ export const dealColumns: Col<Deal>[] = [
     render: (d) =>
       isLate(d) ? (
         <span style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
-          <span className="mono" style={{ color: "var(--raspberry-text)", fontWeight: 700 }}>{formatDate(d.close_date)}</span>
+          <span
+            className="mono"
+            style={{ color: "var(--raspberry-text)", fontWeight: 700 }}
+          >
+            {formatDate(d.close_date)}
+          </span>
           <Tag>Late</Tag>
         </span>
       ) : (
@@ -83,7 +105,10 @@ export default function Deals() {
 
   return (
     <>
-      <PageHeader title="Deals" subtitle="Potential sales, with their stage, value and close date." />
+      <PageHeader
+        title="Deals"
+        subtitle="Potential sales, with their stage, value and close date."
+      />
       <DataTable
         data={data}
         columns={dealColumns}
@@ -95,7 +120,10 @@ export default function Deals() {
         onRowClick={(d) => navigate(`/deals/${d.id}`)}
       />
       {panel && (
-        <SidePanel title={panel.record ? "Edit deal" : "Add deal"} onClose={() => setPanel(null)}>
+        <SidePanel
+          title={panel.record ? "Edit deal" : "Add deal"}
+          onClose={() => setPanel(null)}
+        >
           <DealForm
             initial={panel.record}
             organizations={organizations}
@@ -108,7 +136,12 @@ export default function Deals() {
           />
         </SidePanel>
       )}
-      <DeleteFlow resource="deals" kind="deal" target={target} onClose={() => setTarget(null)} />
+      <DeleteFlow
+        resource="deals"
+        kind="deal"
+        target={target}
+        onClose={() => setTarget(null)}
+      />
     </>
   );
 }

@@ -7,5 +7,8 @@ const ORDER: Stage[] = ["New", "Qualified", "Proposal", "Negotiation", "Won"];
  * did not send is shown as zero so the chart always has five bars.
  */
 export function funnelBars(items: StageFigures[]): StageFigures[] {
-  return ORDER.map((stage) => items.find((i) => i.stage === stage) ?? { stage, value: 0, count: 0 });
+  return ORDER.map(
+    (stage) =>
+      items.find((i) => i.stage === stage) ?? { stage, value: 0, count: 0 },
+  );
 }

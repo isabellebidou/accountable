@@ -1,9 +1,25 @@
 import {
-  closestCenter, closestCorners, DndContext, DragOverlay, getFirstCollision, KeyboardSensor, PointerSensor, pointerWithin,
-  useDroppable, useSensor, useSensors,
-  type CollisionDetection, type DragEndEvent, type DragOverEvent, type DragStartEvent,
+  closestCenter,
+  closestCorners,
+  DndContext,
+  DragOverlay,
+  getFirstCollision,
+  KeyboardSensor,
+  PointerSensor,
+  pointerWithin,
+  useDroppable,
+  useSensor,
+  useSensors,
+  type CollisionDetection,
+  type DragEndEvent,
+  type DragOverEvent,
+  type DragStartEvent,
 } from "@dnd-kit/core";
-import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -18,24 +34,48 @@ import SidePanel from "../components/SidePanel";
 import DealForm from "../forms/DealForm";
 import { columnIds, moveDeal } from "../lib/reorder";
 import { openTotals, stageTotals } from "../lib/totals";
-import { OPEN_STAGES, STAGES, type Contact, type Deal, type Organization, type Stage } from "../types";
+import {
+  OPEN_STAGES,
+  STAGES,
+  type Contact,
+  type Deal,
+  type Organization,
+  type Stage,
+} from "../types";
 
 const TINT: Record<Stage, string> = {
-  New: "#e6faf4", Qualified: "#fff6df", Proposal: "#feede7", Negotiation: "#e3f1f6", Won: "#e4ebed", Lost: "#eef2f3",
+  New: "#e6faf4",
+  Qualified: "#fff6df",
+  Proposal: "#feede7",
+  Negotiation: "#e3f1f6",
+  Won: "#e4ebed",
+  Lost: "#eef2f3",
 };
 
 type Columns = Record<Stage, number[]>;
 const colId = (stage: Stage) => `col:${stage}`;
 
 function Column({
-  stage, deals, ids, onAdd,
-}: { stage: Stage; deals: Deal[]; ids: number[]; onAdd: () => void }) {
+  stage,
+  deals,
+  ids,
+  onAdd,
+}: {
+  stage: Stage;
+  deals: Deal[];
+  ids: number[];
+  onAdd: () => void;
+}) {
   const { setNodeRef } = useDroppable({ id: colId(stage) });
   const byId = new Map(deals.map((d) => [d.id, d]));
   const totals = stageTotals(deals, stage);
   const open = OPEN_STAGES.includes(stage);
   return (
-    <section className="board-col" style={{ background: TINT[stage] }} aria-label={`${stage} column`}>
+    <section
+      className="board-col"
+      style={{ background: TINT[stage] }}
+      aria-label={`${stage} column`}
+    >
       <header>
         <div className="col-title">
           <i style={{ background: STAGE_DOT[stage] }} />
@@ -56,7 +96,11 @@ function Column({
         </div>
       </header>
       <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-        <div ref={setNodeRef} className="col-cards" data-testid={`column-${stage}`}>
+        <div
+          ref={setNodeRef}
+          className="col-cards"
+          data-testid={`column-${stage}`}
+        >
           {ids.map((id) => {
             const deal = byId.get(id);
             return deal ? <DealCard key={id} deal={deal} /> : null;
@@ -76,29 +120,44 @@ export default function Pipeline() {
   const { data: organizations = [] } = useList<Organization>("organizations");
   const { data: contacts = [] } = useList<Contact>("contacts");
   const save = useSave<Deal>("deals");
-  const [dragging, setDragging] = useState<{ id: number; columns: Columns } | null>(null);
+  const [dragging, setDragging] = useState<{
+    id: number;
+    columns: Columns;
+  } | null>(null);
   const [adding, setAdding] = useState<Stage | "any" | null>(null);
   const [error, setError] = useState("");
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
   );
 
   // The board changes at once, then the server confirms. On failure the old list comes back.
   const move = useMutation({
-    mutationFn: ({ id, stage, index }: { id: number; stage: Stage; index: number }) =>
-      api.post(`/api/deals/${id}/move`, { stage, position: index }),
+    mutationFn: ({
+      id,
+      stage,
+      index,
+    }: {
+      id: number;
+      stage: Stage;
+      index: number;
+    }) => api.post(`/api/deals/${id}/move`, { stage, position: index }),
     onMutate: async ({ id, stage, index }) => {
       const previous = qc.getQueryData<Deal[]>(["deals"]);
-      if (previous) qc.setQueryData(["deals"], moveDeal(previous, id, stage, index));
+      if (previous)
+        qc.setQueryData(["deals"], moveDeal(previous, id, stage, index));
       await qc.cancelQueries({ queryKey: ["deals"] }); // an older refetch must not undo the move
       setError("");
       return { previous };
     },
     onError: (e, _vars, ctx) => {
       if (ctx?.previous) qc.setQueryData(["deals"], ctx.previous);
-      setError(`The deal could not be moved. ${e instanceof Error ? e.message : ""}`.trim());
+      setError(
+        `The deal could not be moved. ${e instanceof Error ? e.message : ""}`.trim(),
+      );
     },
     onSettled: () => qc.invalidateQueries(),
   });
@@ -120,19 +179,25 @@ export default function Pipeline() {
       // With a mouse or finger only the pointer counts. In the gap between two columns nothing changes, which avoids a flip-flop.
       let overId = getFirstCollision(pointerWithin(args), "id");
       if (overId !== null && overId !== undefined) {
-        const stage = typeof overId === "string" && overId.startsWith("col:") ? (overId.slice(4) as Stage) : undefined;
+        const stage =
+          typeof overId === "string" && overId.startsWith("col:")
+            ? (overId.slice(4) as Stage)
+            : undefined;
         if (stage && columns[stage].length > 0) {
           // over a column: use the card in it that is closest
           overId =
             closestCenter({
               ...args,
-              droppableContainers: args.droppableContainers.filter((c) => columns[stage].includes(Number(c.id))),
+              droppableContainers: args.droppableContainers.filter((c) =>
+                columns[stage].includes(Number(c.id)),
+              ),
             })[0]?.id ?? overId;
         }
         lastOverId.current = overId;
         return [{ id: overId }];
       }
-      if (justChangedColumn.current && dragging) lastOverId.current = dragging.id;
+      if (justChangedColumn.current && dragging)
+        lastOverId.current = dragging.id;
       return lastOverId.current !== null ? [{ id: lastOverId.current }] : [];
     },
     [columns, dragging],
@@ -201,7 +266,9 @@ export default function Pipeline() {
   if (isLoadingError) return <LoadError what="the pipeline" />;
 
   const open = openTotals(deals);
-  const activeDeal = dragging ? deals.find((d) => d.id === dragging.id) : undefined;
+  const activeDeal = dragging
+    ? deals.find((d) => d.id === dragging.id)
+    : undefined;
 
   return (
     <>
@@ -210,27 +277,37 @@ export default function Pipeline() {
         subtitle="Drag a deal to change its stage or its place in a column."
         actions={
           <div className="board-head">
-          <div className="board-totals">
-            <div>
-              <span className="muted">Open value</span>
-              <Money value={open.value} />
+            <div className="board-totals">
+              <div>
+                <span className="muted">Open value</span>
+                <Money value={open.value} />
+              </div>
+              <div>
+                <span className="muted">Expected revenue</span>
+                <Money value={open.expected} />
+              </div>
             </div>
-            <div>
-              <span className="muted">Expected revenue</span>
-              <Money value={open.expected} />
-            </div>
-          </div>
-          <button className="btn primary" onClick={() => setAdding("any")}>
-            <Plus size={16} /> Add deal
-          </button>
+            <button className="btn primary" onClick={() => setAdding("any")}>
+              <Plus size={16} /> Add deal
+            </button>
           </div>
         }
       />
       {open.value > 0 && (
-        <div className="split-strip" role="img" aria-label="Open value by stage">
+        <div
+          className="split-strip"
+          role="img"
+          aria-label="Open value by stage"
+        >
           {OPEN_STAGES.map((s) => {
             const v = stageTotals(deals, s).value;
-            return v > 0 ? <span key={s} style={{ flex: v, background: STAGE_DOT[s] }} title={`${s}`} /> : null;
+            return v > 0 ? (
+              <span
+                key={s}
+                style={{ flex: v, background: STAGE_DOT[s] }}
+                title={`${s}`}
+              />
+            ) : null;
           })}
         </div>
       )}
@@ -249,13 +326,28 @@ export default function Pipeline() {
       >
         <div className="board">
           {STAGES.map((stage) => (
-            <Column key={stage} stage={stage} deals={deals} ids={columns[stage]} onAdd={() => setAdding(stage)} />
+            <Column
+              key={stage}
+              stage={stage}
+              deals={deals}
+              ids={columns[stage]}
+              onAdd={() => setAdding(stage)}
+            />
           ))}
         </div>
-        <DragOverlay>{activeDeal ? <div className="deal-card overlay-card"><CardBody deal={activeDeal} /></div> : null}</DragOverlay>
+        <DragOverlay>
+          {activeDeal ? (
+            <div className="deal-card overlay-card">
+              <CardBody deal={activeDeal} />
+            </div>
+          ) : null}
+        </DragOverlay>
       </DndContext>
       {adding && (
-        <SidePanel title={adding === "any" ? "Add deal" : `Add deal to ${adding}`} onClose={() => setAdding(null)}>
+        <SidePanel
+          title={adding === "any" ? "Add deal" : `Add deal to ${adding}`}
+          onClose={() => setAdding(null)}
+        >
           <DealForm
             organizations={organizations}
             contacts={contacts}

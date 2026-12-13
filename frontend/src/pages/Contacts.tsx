@@ -36,7 +36,12 @@ export const contactColumns: Col<Contact>[] = [
   },
   { id: "title", header: "Job title", value: (c) => c.job_title },
   { id: "email", header: "Email", value: (c) => c.email },
-  { id: "status", header: "Status", value: (c) => c.status, render: (c) => <Badge value={c.status} /> },
+  {
+    id: "status",
+    header: "Status",
+    value: (c) => c.status,
+    render: (c) => <Badge value={c.status} />,
+  },
 ];
 
 export default function Contacts() {
@@ -54,14 +59,27 @@ export default function Contacts() {
 
   return (
     <>
-      <PageHeader title="Contacts" subtitle="The people we deal with, from leads to customers." />
+      <PageHeader
+        title="Contacts"
+        subtitle="The people we deal with, from leads to customers."
+      />
       <DataTable
         data={shown}
         columns={contactColumns}
         noun="contact"
-        emptyMessage={status ? "No contacts with this status." : "No contacts yet. Add the first one."}
+        emptyMessage={
+          status
+            ? "No contacts with this status."
+            : "No contacts yet. Add the first one."
+        }
         filters={
-          <select className="select" style={{ width: 180 }} aria-label="Filter by status" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <select
+            className="select"
+            style={{ width: 180 }}
+            aria-label="Filter by status"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+          >
             <option value="">All statuses</option>
             {STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -76,7 +94,10 @@ export default function Contacts() {
         onRowClick={(c) => navigate(`/contacts/${c.id}`)}
       />
       {panel && (
-        <SidePanel title={panel.record ? "Edit contact" : "Add contact"} onClose={() => setPanel(null)}>
+        <SidePanel
+          title={panel.record ? "Edit contact" : "Add contact"}
+          onClose={() => setPanel(null)}
+        >
           <ContactForm
             initial={panel.record}
             organizations={organizations}
@@ -88,7 +109,12 @@ export default function Contacts() {
           />
         </SidePanel>
       )}
-      <DeleteFlow resource="contacts" kind="contact" target={target} onClose={() => setTarget(null)} />
+      <DeleteFlow
+        resource="contacts"
+        kind="contact"
+        target={target}
+        onClose={() => setTarget(null)}
+      />
     </>
   );
 }

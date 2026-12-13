@@ -27,7 +27,8 @@ export default function DealDetail() {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  if (isMissing(error)) return <EmptyState>This deal no longer exists.</EmptyState>;
+  if (isMissing(error))
+    return <EmptyState>This deal no longer exists.</EmptyState>;
   if (!deal) return error ? <LoadError what="this deal" /> : null;
 
   return (
@@ -71,7 +72,14 @@ export default function DealDetail() {
           <div>
             <dt>Close date</dt>
             <dd style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <span className="mono" style={isLate(deal) ? { color: "var(--raspberry-text)", fontWeight: 700 } : undefined}>
+              <span
+                className="mono"
+                style={
+                  isLate(deal)
+                    ? { color: "var(--raspberry-text)", fontWeight: 700 }
+                    : undefined
+                }
+              >
                 {formatDate(deal.close_date) || "Not set"}
               </span>
               {isLate(deal) && <Tag>Late</Tag>}
@@ -81,7 +89,10 @@ export default function DealDetail() {
             <dt>Organization</dt>
             <dd>
               {deal.organization_id ? (
-                <Link className="link" to={`/organizations/${deal.organization_id}`}>
+                <Link
+                  className="link"
+                  to={`/organizations/${deal.organization_id}`}
+                >
                   {deal.organization_name}
                 </Link>
               ) : (

@@ -15,7 +15,13 @@ interface Props {
 }
 
 /** Fetches the impact counts for a record, asks, and deletes on confirmation. */
-export default function DeleteFlow({ resource, kind, target, onClose, onDeleted }: Props) {
+export default function DeleteFlow({
+  resource,
+  kind,
+  target,
+  onClose,
+  onDeleted,
+}: Props) {
   const impact = useImpact(resource, target?.id ?? null);
   const remove = useRemove(resource);
   if (!target) return null;

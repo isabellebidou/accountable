@@ -116,7 +116,7 @@ The brand guidelines take priority over general design guidance. The layout foll
 
 ### Running it
 
-- `npm run dev` starts the backend and the frontend. `npm run seed` resets to sample data. `npm test` runs all the tests. Prerequisites are in `docs/STATUS.md`.
+- `npm run dev` starts the backend and the frontend. `npm run seed` resets to sample data. `npm test` runs all the tests. `npm run check` runs every check and the tests, `npm run check:quick` leaves out the end-to-end tests, and `npm run format` fixes formatting. Prerequisites are in `docs/STATUS.md`.
 - It works in the latest Chrome, offline. Fonts come from `@fontsource` packages, not from Google Fonts. Other browsers are not tested.
 - Data is kept in a local SQLite file, `data/accountable.db`, so changes survive a refresh and a restart. `ACCOUNTABLE_DB` picks another file. `ACCOUNTABLE_TODAY` fixes the date the server treats as today. `ACCOUNTABLE_API` points the development server's proxy at another backend.
 
@@ -158,4 +158,5 @@ Written by `backend/seed.py` on the first start, and by `npm run seed`, with dat
 - pytest (`backend/tests/`): rules, records, deletes, moves, activities, dashboard figures, sample data.
 - Vitest (beside the code in `frontend/src/`): formatting, totals, funnel, reordering, tables, forms, delete messages.
 - Playwright (`e2e/tests/`), in installed Chrome, on its own ports and database files: starting, records, links and flags, pipeline, activities, dashboard, look, reset and restart, small screens, server errors.
+- `npm run check` also runs Prettier, ESLint (recommended JavaScript, TypeScript, React Hooks and accessibility rules) and `tsc` on the frontend; `ruff format`, `ruff check` and `ty` on the backend; and gitleaks on the history and the working folder, allowing `.env`. A function's cyclomatic complexity is at most 15. Backend and frontend unit test coverage is at least 80%.
 - Passing tests is not enough. A change is also used in a real browser, with each screen checked by eye and no errors in the console.

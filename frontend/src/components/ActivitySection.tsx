@@ -21,7 +21,14 @@ export default function ActivitySection({ resource, id }: Props) {
 
   return (
     <section className="panel">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 6,
+        }}
+      >
         <h2 style={{ margin: 0 }}>Timeline</h2>
         <button className="btn primary" onClick={() => setAdding(true)}>
           <Plus size={16} /> Log activity
@@ -30,7 +37,11 @@ export default function ActivitySection({ resource, id }: Props) {
       {isLoadingError ? (
         <LoadError what="the timeline" />
       ) : (
-        <Timeline items={data} today={today} showDeal={resource === "contacts"} />
+        <Timeline
+          items={data}
+          today={today}
+          showDeal={resource === "contacts"}
+        />
       )}
       {adding && (
         <SidePanel title="Log activity" onClose={() => setAdding(false)}>

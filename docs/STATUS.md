@@ -3,11 +3,12 @@
 ## Done
 
 - Docs reorganized: `spec.md` describes the product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`.
+- `npm run check` added: formatting, lint, complexity, types, secrets and tests with 80% unit coverage.
 - Intent, spec and mockup (mockup 3, icon rail) written.
 - Phases 1 to 9 of `docs/changes/mvp/plan.md` built: skeleton, data model and seed, organizations, contacts and deals, activities and timelines, pipeline board, dashboard, polish, small screens.
 - Small screens (phase 9): below 720px wide the rail is a bottom bar and the dashboard stacks in one column. The donut tooltip now sits above its centre label (all chart tooltips share `TOOLTIP` in `charts/shared.ts`).
 - Review fixes: activity edits keep their record and done state; moving a contact clears them from the old organization's deals; closed deals keep their close date; a typed probability is kept and checked; the pipeline works from the keyboard; screens say when data cannot be loaded; deal values are capped; the API answers only to local host names.
-- `npm test` is green: 73 pytest, 44 Vitest and 40 Playwright tests (Chrome).
+- `npm run check` is green: 73 pytest, 79 Vitest and 40 Playwright tests (Chrome).
 - The by-hand run in Chrome (success criterion 8), checklist below.
 
 ## Ideas for later
@@ -21,13 +22,16 @@
 
 ## How to run
 
-Prerequisites: Node.js 24 or later, `uv` with Python 3.12, and Google Chrome (for the end-to-end tests only).
+Prerequisites: Node.js 24 or later, `uv` with Python 3.12, [gitleaks](https://github.com/gitleaks/gitleaks) on the PATH (for `npm run check`; `brew install gitleaks` on a Mac), and Google Chrome (for the end-to-end tests only).
 
 ```
 npm install      # once
 npm run dev      # starts the backend and the frontend, then open http://localhost:5173
 npm run seed     # resets the database to the sample data
 npm test         # pytest, Vitest and Playwright; needs nothing else running
+npm run check    # all checks, then npm test
+npm run check:quick  # the same without the end-to-end tests
+npm run format   # fixes formatting
 ```
 
 - The database is `data/accountable.db`. It is created and filled with sample data on the first start. Set `ACCOUNTABLE_DB` to use another file.

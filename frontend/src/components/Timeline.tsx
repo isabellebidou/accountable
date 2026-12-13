@@ -24,7 +24,8 @@ export default function Timeline({ items, today, showDeal }: Props) {
   const [editing, setEditing] = useState<Activity | null>(null);
   const [deleting, setDeleting] = useState<Activity | null>(null);
 
-  if (items.length === 0) return <EmptyState>Nothing logged yet. Log the first activity.</EmptyState>;
+  if (items.length === 0)
+    return <EmptyState>Nothing logged yet. Log the first activity.</EmptyState>;
 
   return (
     <>
@@ -63,18 +64,35 @@ export default function Timeline({ items, today, showDeal }: Props) {
                   </span>
                 )}
               </div>
-              <span className="mono muted tl-date">{formatDate(a.occurred_at)}</span>
+              <span className="mono muted tl-date">
+                {formatDate(a.occurred_at)}
+              </span>
               {!system && (
                 <span className="tl-actions">
                   {a.follow_up_date && (
-                    <button className="btn small" onClick={() => markDone.mutate({ id: a.id, done: !a.done })}>
+                    <button
+                      className="btn small"
+                      onClick={() =>
+                        markDone.mutate({ id: a.id, done: !a.done })
+                      }
+                    >
                       {a.done ? "Reopen" : "Mark done"}
                     </button>
                   )}
-                  <button className="icon-btn" aria-label="Edit activity" title="Edit" onClick={() => setEditing(a)}>
+                  <button
+                    className="icon-btn"
+                    aria-label="Edit activity"
+                    title="Edit"
+                    onClick={() => setEditing(a)}
+                  >
                     <Pencil size={15} />
                   </button>
-                  <button className="icon-btn danger" aria-label="Delete activity" title="Delete" onClick={() => setDeleting(a)}>
+                  <button
+                    className="icon-btn danger"
+                    aria-label="Delete activity"
+                    title="Delete"
+                    onClick={() => setDeleting(a)}
+                  >
                     <Trash2 size={15} />
                   </button>
                 </span>
@@ -99,7 +117,9 @@ export default function Timeline({ items, today, showDeal }: Props) {
       <DeleteFlow
         resource="activities"
         kind="activity"
-        target={deleting ? { id: deleting.id, name: deleting.description } : null}
+        target={
+          deleting ? { id: deleting.id, name: deleting.description } : null
+        }
         onClose={() => setDeleting(null)}
       />
     </>

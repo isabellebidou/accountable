@@ -3,20 +3,45 @@ import { column, moveDeal } from "./reorder";
 
 function deal(id: number, stage: Stage, position: number): Deal {
   return {
-    id, name: `D${id}`, organization_id: 1, organization_name: "Acme", contact_id: 1, contact_name: "Pat",
-    stage, value: 100, probability: 10, close_date: null, position, late: false, needs_contact: false,
+    id,
+    name: `D${id}`,
+    organization_id: 1,
+    organization_name: "Acme",
+    contact_id: 1,
+    contact_name: "Pat",
+    stage,
+    value: 100,
+    probability: 10,
+    close_date: null,
+    position,
+    late: false,
+    needs_contact: false,
   };
 }
 
 // New: 1 2 3   Qualified: 4 5   Proposal: empty
-const start = () => [deal(1, "New", 0), deal(2, "New", 1), deal(3, "New", 2), deal(4, "Qualified", 0), deal(5, "Qualified", 1)];
-const ids = (deals: Deal[], stage: Stage) => column(deals, stage).map((d) => d.id);
-const positions = (deals: Deal[], stage: Stage) => column(deals, stage).map((d) => d.position);
+const start = () => [
+  deal(1, "New", 0),
+  deal(2, "New", 1),
+  deal(3, "New", 2),
+  deal(4, "Qualified", 0),
+  deal(5, "Qualified", 1),
+];
+const ids = (deals: Deal[], stage: Stage) =>
+  column(deals, stage).map((d) => d.id);
+const positions = (deals: Deal[], stage: Stage) =>
+  column(deals, stage).map((d) => d.position);
 
 test("to another column at the top, middle and bottom", () => {
-  expect(ids(moveDeal(start(), 2, "Qualified", 0), "Qualified")).toEqual([2, 4, 5]);
-  expect(ids(moveDeal(start(), 2, "Qualified", 1), "Qualified")).toEqual([4, 2, 5]);
-  expect(ids(moveDeal(start(), 2, "Qualified", 2), "Qualified")).toEqual([4, 5, 2]);
+  expect(ids(moveDeal(start(), 2, "Qualified", 0), "Qualified")).toEqual([
+    2, 4, 5,
+  ]);
+  expect(ids(moveDeal(start(), 2, "Qualified", 1), "Qualified")).toEqual([
+    4, 2, 5,
+  ]);
+  expect(ids(moveDeal(start(), 2, "Qualified", 2), "Qualified")).toEqual([
+    4, 5, 2,
+  ]);
 });
 
 test("the old column closes the gap and both are numbered from zero", () => {
@@ -41,7 +66,9 @@ test("within a column, up and down", () => {
 test("within a column the probability is left alone", () => {
   const list = start();
   list[2] = { ...list[2], probability: 33 };
-  expect(moveDeal(list, 3, "New", 0).find((d) => d.id === 3)?.probability).toBe(33);
+  expect(moveDeal(list, 3, "New", 0).find((d) => d.id === 3)?.probability).toBe(
+    33,
+  );
 });
 
 test("into an empty column", () => {
@@ -59,5 +86,7 @@ test("dropping where it already is changes nothing", () => {
 });
 
 test("an index past the end puts the card last", () => {
-  expect(ids(moveDeal(start(), 1, "Qualified", 99), "Qualified")).toEqual([4, 5, 1]);
+  expect(ids(moveDeal(start(), 1, "Qualified", 99), "Qualified")).toEqual([
+    4, 5, 1,
+  ]);
 });

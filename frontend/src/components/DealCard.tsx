@@ -20,7 +20,9 @@ export function CardBody({ deal }: { deal: Deal }) {
       </div>
       <div className="d-row d-foot">
         <span className="muted">{deal.contact_name ?? ""}</span>
-        <span className={isLate(deal) ? "mono d-date late" : "mono d-date muted"}>
+        <span
+          className={isLate(deal) ? "mono d-date late" : "mono d-date muted"}
+        >
           {formatDate(deal.close_date) || "No date"}
         </span>
       </div>
@@ -35,7 +37,15 @@ export function CardBody({ deal }: { deal: Deal }) {
 }
 
 export default function DealCard({ deal }: { deal: Deal }) {
-  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: deal.id });
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: deal.id });
   return (
     <div
       ref={(node) => {
@@ -44,7 +54,11 @@ export default function DealCard({ deal }: { deal: Deal }) {
       }}
       className="deal-card"
       data-testid={`card-${deal.id}`}
-      style={{ transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.35 : 1 }}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+        opacity: isDragging ? 0.35 : 1,
+      }}
       {...attributes}
       {...listeners}
     >

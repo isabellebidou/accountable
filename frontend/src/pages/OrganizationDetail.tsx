@@ -24,7 +24,8 @@ export default function OrganizationDetail() {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  if (isMissing(error)) return <EmptyState>This organization no longer exists.</EmptyState>;
+  if (isMissing(error))
+    return <EmptyState>This organization no longer exists.</EmptyState>;
   if (!org) return error ? <LoadError what="this organization" /> : null;
 
   return (
@@ -78,14 +79,26 @@ export default function OrganizationDetail() {
           empty="No contacts yet."
           items={contacts
             .filter((c) => c.organization_id === id)
-            .map((c) => ({ key: c.id, to: `/contacts/${c.id}`, title: c.name, subtitle: c.job_title, right: <Badge value={c.status} /> }))}
+            .map((c) => ({
+              key: c.id,
+              to: `/contacts/${c.id}`,
+              title: c.name,
+              subtitle: c.job_title,
+              right: <Badge value={c.status} />,
+            }))}
         />
         <LinkedList
           title="Deals"
           empty="No deals yet."
           items={deals
             .filter((d) => d.organization_id === id)
-            .map((d) => ({ key: d.id, to: `/deals/${d.id}`, title: d.name, subtitle: <Badge value={d.stage} />, right: <Money value={d.value} /> }))}
+            .map((d) => ({
+              key: d.id,
+              to: `/deals/${d.id}`,
+              title: d.name,
+              subtitle: <Badge value={d.stage} />,
+              right: <Money value={d.value} />,
+            }))}
         />
       </div>
 

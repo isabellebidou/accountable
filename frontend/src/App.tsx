@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import EmptyState from "./components/EmptyState";
 import Rail from "./components/Rail";
@@ -13,11 +14,13 @@ import Organizations from "./pages/Organizations";
 import "./styles/tokens.css";
 import "./styles/app.css";
 
-const queryClient = new QueryClient({
-  defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },
-});
+const newQueryClient = () =>
+  new QueryClient({
+    defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },
+  });
 
 export default function App() {
+  const [queryClient] = useState(newQueryClient);
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
@@ -27,13 +30,19 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/organizations" element={<Organizations />} />
-              <Route path="/organizations/:id" element={<OrganizationDetail />} />
+              <Route
+                path="/organizations/:id"
+                element={<OrganizationDetail />}
+              />
               <Route path="/contacts" element={<Contacts />} />
               <Route path="/contacts/:id" element={<ContactDetail />} />
               <Route path="/deals" element={<Deals />} />
               <Route path="/deals/:id" element={<DealDetail />} />
               <Route path="/pipeline" element={<Pipeline />} />
-              <Route path="*" element={<EmptyState>Page not found.</EmptyState>} />
+              <Route
+                path="*"
+                element={<EmptyState>Page not found.</EmptyState>}
+              />
             </Routes>
           </main>
         </div>

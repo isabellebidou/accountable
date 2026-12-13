@@ -26,7 +26,8 @@ export default function ContactDetail() {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  if (isMissing(error)) return <EmptyState>This contact no longer exists.</EmptyState>;
+  if (isMissing(error))
+    return <EmptyState>This contact no longer exists.</EmptyState>;
   if (!contact) return error ? <LoadError what="this contact" /> : null;
   const mine = deals.filter((d) => d.contact_id === id);
 
@@ -63,7 +64,10 @@ export default function ContactDetail() {
             <dt>Organization</dt>
             <dd>
               {contact.organization_id ? (
-                <Link className="link" to={`/organizations/${contact.organization_id}`}>
+                <Link
+                  className="link"
+                  to={`/organizations/${contact.organization_id}`}
+                >
                   {contact.organization_name}
                 </Link>
               ) : (

@@ -31,7 +31,11 @@ def test_delete_contact_removes_its_activities_and_keeps_deals(client, make, eng
     make.activity(contact_id=pat["id"])
     make.activity(contact_id=pat["id"], type="call")
     make.activity(deal_id=deal["id"])
-    assert client.get(f"/api/contacts/{pat['id']}/impact").json() == {"name": "Pat", "activities": 2, "deals": 1}
+    assert client.get(f"/api/contacts/{pat['id']}/impact").json() == {
+        "name": "Pat",
+        "activities": 2,
+        "deals": 1,
+    }
     assert client.delete(f"/api/contacts/{pat['id']}").status_code == 204
     kept = client.get(f"/api/deals/{deal['id']}").json()
     assert kept["contact_id"] is None and kept["needs_contact"] is True
@@ -44,7 +48,10 @@ def test_delete_deal_removes_its_activities(client, make, engine):
     deal = make.deal(org, pat)
     make.activity(deal_id=deal["id"])
     make.activity(contact_id=pat["id"])
-    assert client.get(f"/api/deals/{deal['id']}/impact").json() == {"name": "Deal", "activities": 1}
+    assert client.get(f"/api/deals/{deal['id']}/impact").json() == {
+        "name": "Deal",
+        "activities": 1,
+    }
     assert client.delete(f"/api/deals/{deal['id']}").status_code == 204
     assert count(engine, db.activities) == 1
     assert client.get(f"/api/contacts/{pat['id']}").status_code == 200
@@ -57,7 +64,11 @@ def test_failure_part_way_changes_nothing(client, make, engine, kind):
     deal = make.deal(org, pat)
     make.activity(contact_id=pat["id"])
     make.activity(deal_id=deal["id"])
-    target = {"contact": ("contacts", pat), "organization": ("organizations", org), "deal": ("deals", deal)}[kind]
+    target = {
+        "contact": ("contacts", pat),
+        "organization": ("organizations", org),
+        "deal": ("deals", deal),
+    }[kind]
 
     def explode(conn, cursor, statement, *args):
         if statement.startswith(f"DELETE FROM {target[0]}"):
@@ -72,6 +83,8 @@ def test_failure_part_way_changes_nothing(client, make, engine, kind):
         event.remove(live, "before_cursor_execute", explode)
 
     assert count(engine, db.activities) == 2
-    assert client.get(f"/api/contacts/{pat['id']}").json()["organization_id"] == org["id"]
+    assert (
+        client.get(f"/api/contacts/{pat['id']}").json()["organization_id"] == org["id"]
+    )
     assert client.get(f"/api/deals/{deal['id']}").json()["contact_id"] == pat["id"]
     assert client.get(f"/api/deals/{deal['id']}").json()["organization_id"] == org["id"]

@@ -12,7 +12,9 @@ c, o, d, a = db.contacts, db.organizations, db.deals, db.activities
 
 
 def _select():
-    return select(c, o.c.name.label("organization_name")).select_from(c.outerjoin(o, c.c.organization_id == o.c.id))
+    return select(c, o.c.name.label("organization_name")).select_from(
+        c.outerjoin(o, c.c.organization_id == o.c.id)
+    )
 
 
 def _one(conn, contact_id: int) -> dict:
@@ -30,7 +32,9 @@ def list_contacts():
 def create_contact(body: ContactIn):
     with db.get_engine().begin() as conn:
         require_exists(conn, o, body.organization_id, "Organization")
-        new_id = conn.execute(insert(c).values(**body.model_dump())).inserted_primary_key[0]
+        new_id = conn.execute(
+            insert(c).values(**body.model_dump()).returning(c.c.id)
+        ).scalar_one()
         return _one(conn, new_id)
 
 
@@ -47,9 +51,14 @@ def update_contact(contact_id: int, body: ContactIn):
         require_exists(conn, o, body.organization_id, "Organization")
         if body.organization_id != old["organization_id"]:
             # a main contact has to belong to the deal's organization, so those deals now need one
-            conn.execute(update(d).where(
-                d.c.contact_id == contact_id, d.c.organization_id.is_distinct_from(body.organization_id)
-            ).values(contact_id=None))
+            conn.execute(
+                update(d)
+                .where(
+                    d.c.contact_id == contact_id,
+                    d.c.organization_id.is_distinct_from(body.organization_id),
+                )
+                .values(contact_id=None)
+            )
         conn.execute(update(c).where(c.c.id == contact_id).values(**body.model_dump()))
         return _one(conn, contact_id)
 
@@ -74,8 +83,12 @@ def contact_impact(contact_id: int):
         row = get_or_404(conn, c, contact_id)
         return {
             "name": row["name"],
-            "activities": conn.scalar(select(func.count()).select_from(a).where(a.c.contact_id == contact_id)),
-            "deals": conn.scalar(select(func.count()).select_from(d).where(d.c.contact_id == contact_id)),
+            "activities": conn.scalar(
+                select(func.count()).select_from(a).where(a.c.contact_id == contact_id)
+            ),
+            "deals": conn.scalar(
+                select(func.count()).select_from(d).where(d.c.contact_id == contact_id)
+            ),
         }
 
 
@@ -84,5 +97,7 @@ def delete_contact(contact_id: int):
     with db.get_engine().begin() as conn:
         get_or_404(conn, c, contact_id)
         conn.execute(delete(a).where(a.c.contact_id == contact_id))
-        conn.execute(update(d).where(d.c.contact_id == contact_id).values(contact_id=None))
+        conn.execute(
+            update(d).where(d.c.contact_id == contact_id).values(contact_id=None)
+        )
         conn.execute(delete(c).where(c.c.id == contact_id))

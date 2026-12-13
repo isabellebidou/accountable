@@ -327,6 +327,7 @@ table.data td.actions {
 
 /* Side panel and dialog */
 .overlay {
+  cursor: default;
   position: fixed;
   inset: 0;
   background: rgba(7, 59, 76, 0.35);
@@ -435,10 +436,22 @@ ul.linked li {
   place-items: center;
   flex: none;
 }
-.t-move { background: #dceff5; color: #0b6a8a; }
-.t-call { background: #e1faf3; color: var(--green-text); }
-.t-mail { background: #fff3d9; color: var(--marigold-text); }
-.t-note { background: #fde7e0; color: var(--coral-text); }
+.t-move {
+  background: #dceff5;
+  color: #0b6a8a;
+}
+.t-call {
+  background: #e1faf3;
+  color: var(--green-text);
+}
+.t-mail {
+  background: #fff3d9;
+  color: var(--marigold-text);
+}
+.t-note {
+  background: #fde7e0;
+  color: var(--coral-text);
+}
 ul.timeline li {
   display: flex;
   align-items: flex-start;
@@ -572,7 +585,9 @@ ul.timeline li {
   background: #fff;
   border-radius: 12px;
   padding: 12px;
-  box-shadow: 0 1px 2px rgba(7, 59, 76, 0.07), 0 3px 10px rgba(7, 59, 76, 0.04);
+  box-shadow:
+    0 1px 2px rgba(7, 59, 76, 0.07),
+    0 3px 10px rgba(7, 59, 76, 0.04);
   cursor: grab;
   touch-action: none;
 }

@@ -1,6 +1,18 @@
-export const STAGES = ["New", "Qualified", "Proposal", "Negotiation", "Won", "Lost"] as const;
+export const STAGES = [
+  "New",
+  "Qualified",
+  "Proposal",
+  "Negotiation",
+  "Won",
+  "Lost",
+] as const;
 export type Stage = (typeof STAGES)[number];
-export const OPEN_STAGES: Stage[] = ["New", "Qualified", "Proposal", "Negotiation"];
+export const OPEN_STAGES: Stage[] = [
+  "New",
+  "Qualified",
+  "Proposal",
+  "Negotiation",
+];
 
 export interface Organization {
   id: number;
@@ -60,7 +72,12 @@ export interface Activity {
 }
 
 export const STAGE_PROBABILITY: Record<Stage, number> = {
-  New: 10, Qualified: 25, Proposal: 50, Negotiation: 75, Won: 100, Lost: 0,
+  New: 10,
+  Qualified: 25,
+  Proposal: 50,
+  Negotiation: 75,
+  Won: 100,
+  Lost: 0,
 };
 
 export interface MonthFigures {
@@ -98,5 +115,11 @@ export interface Dashboard {
   funnel: StageFigures[];
   follow_ups: FeedItem[];
   recent_activity: FeedItem[];
-  needs_contact: { id: number; name: string; organization_name: string | null; stage: Stage; value: number }[];
+  needs_contact: {
+    id: number;
+    name: string;
+    organization_name: string | null;
+    stage: Stage;
+    value: number;
+  }[];
 }

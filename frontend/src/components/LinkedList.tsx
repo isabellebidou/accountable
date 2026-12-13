@@ -21,7 +21,14 @@ interface Props {
 export default function LinkedList({ title, items, empty, action }: Props) {
   return (
     <section className="panel">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 8,
+        }}
+      >
         <h2 style={{ margin: 0 }}>{title}</h2>
         {action}
       </div>

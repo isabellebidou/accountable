@@ -2,8 +2,19 @@ import os
 from pathlib import Path
 
 from sqlalchemy import (
-    Boolean, CheckConstraint, Column, Date, Engine, ForeignKey, Integer, MetaData,
-    String, Table, Text, create_engine, event,
+    Boolean,
+    CheckConstraint,
+    Column,
+    Date,
+    Engine,
+    ForeignKey,
+    Integer,
+    MetaData,
+    String,
+    Table,
+    Text,
+    create_engine,
+    event,
 )
 
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "accountable.db"
@@ -14,7 +25,8 @@ CONTACT_STATUSES = ["lead", "qualified", "customer"]
 metadata = MetaData()
 
 organizations = Table(
-    "organizations", metadata,
+    "organizations",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("name", String, nullable=False),
     Column("website", String),
@@ -23,7 +35,8 @@ organizations = Table(
 )
 
 contacts = Table(
-    "contacts", metadata,
+    "contacts",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("name", String, nullable=False),
     Column("email", String),
@@ -31,11 +44,14 @@ contacts = Table(
     Column("job_title", String),
     Column("status", String, nullable=False),
     Column("organization_id", ForeignKey("organizations.id", ondelete="SET NULL")),
-    CheckConstraint("status IN ('lead','qualified','customer')", name="ck_contact_status"),
+    CheckConstraint(
+        "status IN ('lead','qualified','customer')", name="ck_contact_status"
+    ),
 )
 
 deals = Table(
-    "deals", metadata,
+    "deals",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("name", String, nullable=False),
     Column("organization_id", ForeignKey("organizations.id", ondelete="SET NULL")),
@@ -46,14 +62,16 @@ deals = Table(
     Column("close_date", Date),
     Column("position", Integer, nullable=False, default=0),
     CheckConstraint(
-        "stage IN ('New','Qualified','Proposal','Negotiation','Won','Lost')", name="ck_deal_stage"
+        "stage IN ('New','Qualified','Proposal','Negotiation','Won','Lost')",
+        name="ck_deal_stage",
     ),
     CheckConstraint("value >= 0", name="ck_deal_value"),
     CheckConstraint("probability BETWEEN 0 AND 100", name="ck_deal_probability"),
 )
 
 activities = Table(
-    "activities", metadata,
+    "activities",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("type", String, nullable=False),
     Column("contact_id", ForeignKey("contacts.id", ondelete="CASCADE")),
@@ -62,9 +80,12 @@ activities = Table(
     Column("occurred_at", Date, nullable=False),
     Column("follow_up_date", Date),
     Column("done", Boolean, nullable=False, default=False),
-    CheckConstraint("type IN ('note','call','email','stage_change')", name="ck_activity_type"),
     CheckConstraint(
-        "(contact_id IS NOT NULL) + (deal_id IS NOT NULL) = 1", name="ck_activity_one_parent"
+        "type IN ('note','call','email','stage_change')", name="ck_activity_type"
+    ),
+    CheckConstraint(
+        "(contact_id IS NOT NULL) + (deal_id IS NOT NULL) = 1",
+        name="ck_activity_one_parent",
     ),
 )
 
@@ -100,5 +121,5 @@ def init_db() -> tuple[Engine, bool]:
 
 def get_engine() -> Engine:
     if _engine is None:
-        init_db()
+        return init_db()[0]
     return _engine

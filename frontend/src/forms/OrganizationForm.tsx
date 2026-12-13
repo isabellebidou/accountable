@@ -8,7 +8,11 @@ interface Props {
   onCancel: () => void;
 }
 
-export default function OrganizationForm({ initial, onSubmit, onCancel }: Props) {
+export default function OrganizationForm({
+  initial,
+  onSubmit,
+  onCancel,
+}: Props) {
   const [name, setName] = useState(initial?.name ?? "");
   const [website, setWebsite] = useState(initial?.website ?? "");
   const [industry, setIndustry] = useState(initial?.industry ?? "");
@@ -35,16 +39,45 @@ export default function OrganizationForm({ initial, onSubmit, onCancel }: Props)
     <form onSubmit={submit} noValidate>
       {error && <p className="form-error">{error}</p>}
       <Field label="Name" error={nameError}>
-        {(id) => <input id={id} className="input" value={name} onChange={(e) => setName(e.target.value)} autoFocus />}
+        {(id) => (
+          <input
+            id={id}
+            className="input"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            data-initial-focus
+          />
+        )}
       </Field>
       <Field label="Website">
-        {(id) => <input id={id} className="input" value={website} onChange={(e) => setWebsite(e.target.value)} />}
+        {(id) => (
+          <input
+            id={id}
+            className="input"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        )}
       </Field>
       <Field label="Industry">
-        {(id) => <input id={id} className="input" value={industry} onChange={(e) => setIndustry(e.target.value)} />}
+        {(id) => (
+          <input
+            id={id}
+            className="input"
+            value={industry}
+            onChange={(e) => setIndustry(e.target.value)}
+          />
+        )}
       </Field>
       <Field label="Notes">
-        {(id) => <textarea id={id} className="textarea" value={notes} onChange={(e) => setNotes(e.target.value)} />}
+        {(id) => (
+          <textarea
+            id={id}
+            className="textarea"
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+          />
+        )}
       </Field>
       <div className="form-actions">
         <button type="button" className="btn" onClick={onCancel}>

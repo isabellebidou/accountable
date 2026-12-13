@@ -3,7 +3,14 @@ from datetime import date
 
 STAGES = ["New", "Qualified", "Proposal", "Negotiation", "Won", "Lost"]
 OPEN_STAGES = STAGES[:4]
-PROBABILITY = {"New": 10, "Qualified": 25, "Proposal": 50, "Negotiation": 75, "Won": 100, "Lost": 0}
+PROBABILITY = {
+    "New": 10,
+    "Qualified": 25,
+    "Proposal": 50,
+    "Negotiation": 75,
+    "Won": 100,
+    "Lost": 0,
+}
 
 
 def today() -> date:
@@ -28,15 +35,20 @@ def stage_change_text(old: str, new: str) -> str:
 
 
 def apply_stage(
-    old_stage: str | None, new_stage: str, probability: int | None,
-    close_date: date | None, today: date,
+    old_stage: str | None,
+    new_stage: str,
+    probability: int | None,
+    close_date: date | None,
+    today: date,
 ) -> tuple[int, date | None]:
     """Return the probability and close date a deal should have after it is saved.
 
     A new stage brings its usual probability. Won and Lost set the close date to today.
     A probability set by hand survives while the stage stays the same.
     """
-    changed = old_stage is not None and old_stage != new_stage  # None means the deal is being created
+    changed = (
+        old_stage is not None and old_stage != new_stage
+    )  # None means the deal is being created
     if changed or probability is None:
         probability = PROBABILITY[new_stage]
     if not is_open(new_stage) and (changed or close_date is None):

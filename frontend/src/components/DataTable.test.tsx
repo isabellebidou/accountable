@@ -30,7 +30,14 @@ function names() {
 }
 
 function setup() {
-  render(<DataTable data={rows} columns={columns} noun="deal" emptyMessage="No deals yet. Add the first one." />);
+  render(
+    <DataTable
+      data={rows}
+      columns={columns}
+      noun="deal"
+      emptyMessage="No deals yet. Add the first one."
+    />,
+  );
 }
 
 test("search matches any text column, ignoring case", async () => {
@@ -72,8 +79,17 @@ test("sort by date in both directions, empty dates last", async () => {
 });
 
 test("empty result shows the empty message", async () => {
-  render(<DataTable data={[]} columns={columns} noun="deal" emptyMessage="No deals yet. Add the first one." />);
-  expect(screen.getByText("No deals yet. Add the first one.")).toBeInTheDocument();
+  render(
+    <DataTable
+      data={[]}
+      columns={columns}
+      noun="deal"
+      emptyMessage="No deals yet. Add the first one."
+    />,
+  );
+  expect(
+    screen.getByText("No deals yet. Add the first one."),
+  ).toBeInTheDocument();
 });
 
 test("a search with no match says so", async () => {

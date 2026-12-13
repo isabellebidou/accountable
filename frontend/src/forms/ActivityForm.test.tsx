@@ -4,20 +4,37 @@ import type { Activity } from "../types";
 import ActivityForm from "./ActivityForm";
 
 const onDeal: Activity = {
-  id: 1, type: "call", contact_id: null, deal_id: 7, deal_name: "Deal", description: "Call", occurred_at: "2027-01-10",
-  follow_up_date: "2027-01-12", done: true, overdue: false,
+  id: 1,
+  type: "call",
+  contact_id: null,
+  deal_id: 7,
+  deal_name: "Deal",
+  description: "Call",
+  occurred_at: "2027-01-10",
+  follow_up_date: "2027-01-12",
+  done: true,
+  overdue: false,
 };
 
 async function edit(change: () => Promise<unknown>) {
   const onSubmit = vi.fn().mockResolvedValue(undefined);
-  render(<ActivityForm initial={onDeal} today="2027-01-15" onSubmit={onSubmit} onCancel={() => {}} />);
+  render(
+    <ActivityForm
+      initial={onDeal}
+      today="2027-01-15"
+      onSubmit={onSubmit}
+      onCancel={() => {}}
+    />,
+  );
   await change();
   await userEvent.click(screen.getByRole("button", { name: "Save" }));
   return onSubmit.mock.calls[0][0];
 }
 
 test("an edit keeps the entry on its deal and keeps a finished follow-up done", async () => {
-  const body = await edit(() => userEvent.type(screen.getByLabelText("Description"), " back"));
+  const body = await edit(() =>
+    userEvent.type(screen.getByLabelText("Description"), " back"),
+  );
   expect(body).toMatchObject({ deal_id: 7, contact_id: null, done: true });
 });
 
