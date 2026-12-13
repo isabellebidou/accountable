@@ -13,10 +13,12 @@
     "format": "npm run format -w frontend && uv run ruff format backend",
     "test": "npm run test:unit && npm test -w e2e",
     "test:unit": "uv run pytest -q --cov && npm test -w frontend",
-    "seed": "uv run python -m backend.seed"
+    "seed": "uv run python -m backend.seed",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
-    "concurrently": "^9.2.5"
+    "concurrently": "^9.2.5",
+    "lefthook": "^2.3.2"
   },
   "overrides": {
     "eslint-plugin-jsx-a11y": {

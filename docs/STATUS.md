@@ -2,6 +2,7 @@
 
 ## Done
 
+- Hooks added: a lefthook pre-commit hook, and two Claude Code hooks (quick checks at the end of a turn, no edits to `.env`).
 - Docs reorganized: `spec.md` describes the product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`.
 - `npm run check` added: formatting, lint, complexity, types, secrets and tests with 80% unit coverage.
 - Intent, spec and mockup (mockup 3, icon rail) written.
@@ -25,7 +26,7 @@
 Prerequisites: Node.js 24 or later, `uv` with Python 3.12, [gitleaks](https://github.com/gitleaks/gitleaks) on the PATH (for `npm run check`; `brew install gitleaks` on a Mac), and Google Chrome (for the end-to-end tests only).
 
 ```
-npm install      # once
+npm install      # once; also sets up the git pre-commit hook
 npm run dev      # starts the backend and the frontend, then open http://localhost:5173
 npm run seed     # resets the database to the sample data
 npm test         # pytest, Vitest and Playwright; needs nothing else running

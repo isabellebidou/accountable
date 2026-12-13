@@ -1,0 +1,25 @@
+# Runs before each commit: format the staged files, then lint, types and secrets.
+# Tests are left to `npm run check`.
+pre-commit:
+  jobs:
+    - name: format frontend
+      root: frontend/
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: format backend
+      root: backend/
+      glob: "*.py"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+    - name: lint frontend
+      root: frontend/
+      run: npx eslint .
+    - name: lint backend
+      run: uv run ruff check backend
+    - name: types frontend
+      root: frontend/
+      run: npx tsc --noEmit
+    - name: types backend
+      run: uv run ty check backend
+    - name: secrets
+      run: gitleaks git --staged --redact --no-banner
