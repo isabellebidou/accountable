@@ -12,7 +12,7 @@
 }
 .rail-inner {
   height: 100%;
-  background: #fff;
+  background: var(--surface);
   border-radius: 22px;
   display: flex;
   flex-direction: column;
@@ -30,13 +30,15 @@
   place-items: center;
   font-weight: 700;
   font-size: 19px;
+  color: var(--on-accent);
 }
 .nav {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.nav a {
+.nav a,
+.theme-toggle {
   width: 48px;
   height: 48px;
   border-radius: 15px;
@@ -44,12 +46,17 @@
   place-items: center;
   color: var(--mute);
 }
-.nav a:hover {
+.nav a:hover,
+.theme-toggle:hover {
   background: var(--page);
 }
 .nav a.active {
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
+}
+.theme-toggle {
+  flex: none;
+  margin-top: auto;
 }
 main {
   padding: 30px 40px 52px;
@@ -98,7 +105,7 @@ main {
 
 /* Panels */
 .panel {
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: var(--shadow);
   padding: 22px;
@@ -119,7 +126,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #fff;
+  background: var(--raised);
   color: var(--ink);
   font-weight: 600;
   padding: 10px 16px;
@@ -128,11 +135,12 @@ main {
 }
 .btn.primary {
   background: var(--green);
+  color: var(--on-accent);
   box-shadow: none;
 }
 .btn.danger {
-  background: var(--raspberry);
-  color: #fff;
+  background: var(--danger);
+  color: var(--on-strong);
   font-weight: 700;
   box-shadow: none;
 }
@@ -166,11 +174,11 @@ main {
   width: 100%;
   font: inherit;
   color: var(--ink);
-  background: #fff;
+  background: var(--surface);
   border: 0;
   border-radius: 10px;
   padding: 10px 12px;
-  box-shadow: inset 0 0 0 1.5px #cfdadd;
+  box-shadow: inset 0 0 0 1.5px var(--input-line);
 }
 .input:focus,
 .select:focus,
@@ -273,7 +281,7 @@ table.data tbody tr {
   cursor: pointer;
 }
 table.data tbody tr:hover {
-  background: #f6f9fa;
+  background: var(--row-hover);
 }
 table.data td.num,
 table.data th.num {
@@ -330,7 +338,7 @@ table.data td.actions {
   cursor: default;
   position: fixed;
   inset: 0;
-  background: rgba(7, 59, 76, 0.35);
+  background: var(--backdrop);
   z-index: 20;
 }
 .side-panel {
@@ -340,8 +348,8 @@ table.data td.actions {
   bottom: 0;
   width: 460px;
   max-width: 100vw;
-  background: #fff;
-  box-shadow: -8px 0 30px rgba(7, 59, 76, 0.15);
+  background: var(--surface);
+  box-shadow: var(--side-shadow);
   z-index: 21;
   padding: 28px;
   overflow-y: auto;
@@ -365,11 +373,11 @@ table.data td.actions {
   transform: translate(-50%, -50%);
   width: 440px;
   max-width: calc(100vw - 32px);
-  background: #fff;
+  background: var(--surface);
   border-radius: 16px;
   padding: 26px;
   z-index: 21;
-  box-shadow: 0 20px 60px rgba(7, 59, 76, 0.3);
+  box-shadow: var(--dialog-shadow);
 }
 .dialog h2 {
   font-size: 18px;
@@ -437,19 +445,19 @@ ul.linked li {
   flex: none;
 }
 .t-move {
-  background: #dceff5;
-  color: #0b6a8a;
+  background: var(--move-bg);
+  color: var(--move-text);
 }
 .t-call {
-  background: #e1faf3;
+  background: var(--call-bg);
   color: var(--green-text);
 }
 .t-mail {
-  background: #fff3d9;
+  background: var(--mail-bg);
   color: var(--marigold-text);
 }
 .t-note {
-  background: #fde7e0;
+  background: var(--note-bg);
   color: var(--coral-text);
 }
 ul.timeline li {
@@ -557,7 +565,7 @@ ul.timeline li {
 .col-count {
   margin-left: auto;
   font-size: 12px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 999px;
   padding: 1px 9px;
 }
@@ -582,18 +590,16 @@ ul.timeline li {
   scrollbar-width: thin;
 }
 .deal-card {
-  background: #fff;
+  background: var(--surface);
   border-radius: 12px;
   padding: 12px;
-  box-shadow:
-    0 1px 2px rgba(7, 59, 76, 0.07),
-    0 3px 10px rgba(7, 59, 76, 0.04);
+  box-shadow: var(--card-shadow);
   cursor: grab;
   touch-action: none;
 }
 .overlay-card {
   cursor: grabbing;
-  box-shadow: 0 10px 28px rgba(7, 59, 76, 0.22);
+  box-shadow: var(--lift-shadow);
 }
 .d-name {
   font-weight: 600;
@@ -649,7 +655,7 @@ ul.timeline li {
   font-size: 14px;
 }
 .add-deal:hover {
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--add-hover);
   color: var(--ink);
 }
 
@@ -768,7 +774,7 @@ ul.feed li {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #eef3f4;
+  background: var(--chip);
   display: grid;
   place-items: center;
   color: var(--mute);
@@ -776,7 +782,7 @@ ul.feed li {
 }
 .done-btn:hover {
   background: var(--green);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 .dash-row .empty {
   padding: 20px 0;
@@ -835,6 +841,10 @@ ul.feed li {
     justify-content: space-around;
     padding: 8px 10px;
     border-radius: 20px;
+    gap: 6px;
+  }
+  .theme-toggle {
+    margin-top: 0;
   }
   .rail .mark {
     display: none;
@@ -842,7 +852,7 @@ ul.feed li {
   .nav {
     flex-direction: row;
     gap: 6px;
-    width: 100%;
+    flex: 1;
     justify-content: space-around;
   }
   main {

@@ -2,6 +2,7 @@
 
 ## Done
 
+- Dark mode (`docs/changes/dark-mode/`): a toggle on every screen, light by default, remembered in the browser. All colors are tokens in `styles/tokens.css`. Screenshots of the dashboard and pipeline in both modes are in that folder. Review and `docs/IMPROVE.md` are still to do before the merge.
 - `docs/IMPROVE.md` added: the steps for improving the harness at Deploy, linked from `AGENTS.md`.
 - CI added (`.github/workflows/ci.yml`): every branch push scans for secrets, then runs `npm run check`, and uploads the Playwright report on failure. Not yet run on GitHub.
 - Hooks added: a lefthook pre-commit hook, and two Claude Code hooks (quick checks at the end of a turn, no edits to `.env`).
@@ -11,7 +12,7 @@
 - Phases 1 to 9 of `docs/changes/mvp/plan.md` built: skeleton, data model and seed, organizations, contacts and deals, activities and timelines, pipeline board, dashboard, polish, small screens.
 - Small screens (phase 9): below 720px wide the rail is a bottom bar and the dashboard stacks in one column. The donut tooltip now sits above its centre label (all chart tooltips share `TOOLTIP` in `charts/shared.ts`).
 - Review fixes: activity edits keep their record and done state; moving a contact clears them from the old organization's deals; closed deals keep their close date; a typed probability is kept and checked; the pipeline works from the keyboard; screens say when data cannot be loaded; deal values are capped; the API answers only to local host names.
-- `npm run check` is green: 73 pytest, 79 Vitest and 40 Playwright tests (Chrome).
+- `npm run check` is green: 73 pytest, 83 Vitest and 47 Playwright tests (Chrome).
 - The by-hand run in Chrome (success criterion 8), checklist below.
 
 ## Ideas for later
@@ -53,6 +54,8 @@ Run `npm run seed`, then `npm run dev`, open the app with the console open.
 
 ## Notes for whoever continues
 
+- A new color goes in `styles/tokens.css` with a light and a dark value (`light-dark()`). `index.html` links that file and sets the mode before the first paint, so a reload in dark mode does not flash.
+- The dark mode contrast tests use axe, which cannot judge SVG chart text or rows scrolled out of view. A separate test checks the chart colors.
 - Deleting a contact keeps its deals but leaves them without a main contact. Any deal without one is flagged "Needs contact" in the table, on the card and on the dashboard.
 - Brand colors are fills only. Text uses the darkened colors in `spec.md`. Fonts come from `@fontsource`, so the app works offline.
 - Stage changes are stored as `stage_change` activities. The funnel counts a deal toward every stage up to its current one, Lost excluded.

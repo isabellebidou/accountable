@@ -44,12 +44,12 @@ import {
 } from "../types";
 
 const TINT: Record<Stage, string> = {
-  New: "#e6faf4",
-  Qualified: "#fff6df",
-  Proposal: "#feede7",
-  Negotiation: "#e3f1f6",
-  Won: "#e4ebed",
-  Lost: "#eef2f3",
+  New: "var(--column-new)",
+  Qualified: "var(--column-qualified)",
+  Proposal: "var(--column-proposal)",
+  Negotiation: "var(--column-negotiation)",
+  Won: "var(--column-won)",
+  Lost: "var(--column-lost)",
 };
 
 type Columns = Record<Stage, number[]>;

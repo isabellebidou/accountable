@@ -1,13 +1,13 @@
 const COLORS: Record<string, { fill: string; dot: string }> = {
-  New: { fill: "#cff7ea", dot: "#06d6a0" },
-  Qualified: { fill: "#fff0cc", dot: "#ffc145" },
-  Proposal: { fill: "#fde3da", dot: "#f78c6b" },
-  Negotiation: { fill: "#d5ebf3", dot: "#118ab2" },
-  Won: { fill: "#dbe4e7", dot: "#073b4c" },
-  Lost: { fill: "#e9eef0", dot: "#8da2a9" },
-  lead: { fill: "#fde3da", dot: "#f78c6b" },
-  qualified: { fill: "#fff0cc", dot: "#ffc145" },
-  customer: { fill: "#cff7ea", dot: "#06d6a0" },
+  New: { fill: "var(--badge-new)", dot: "var(--green)" },
+  Qualified: { fill: "var(--badge-qualified)", dot: "var(--marigold)" },
+  Proposal: { fill: "var(--badge-proposal)", dot: "var(--coral)" },
+  Negotiation: { fill: "var(--badge-negotiation)", dot: "var(--cerulean)" },
+  Won: { fill: "var(--badge-won)", dot: "var(--ink)" },
+  Lost: { fill: "var(--badge-lost)", dot: "var(--grey)" },
+  lead: { fill: "var(--badge-proposal)", dot: "var(--coral)" },
+  qualified: { fill: "var(--badge-qualified)", dot: "var(--marigold)" },
+  customer: { fill: "var(--badge-new)", dot: "var(--green)" },
 };
 
 export const STAGE_DOT: Record<string, string> = Object.fromEntries(

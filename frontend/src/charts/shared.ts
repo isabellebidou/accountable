@@ -1,5 +1,5 @@
-export const INK = "#073B4C";
-export const GRID = "#E3EAEC";
+export const INK = "var(--ink)";
+export const GRID = "var(--line)";
 export const AXIS = {
   fontSize: 12,
   fill: INK,
@@ -12,12 +12,13 @@ export const VALUE_LABEL = {
   fontFamily: "'JetBrains Mono', monospace",
 } as const;
 
-/** One look for every chart tooltip. The z-index keeps it above the donut's centre label; the item color stays Midnight because a stage color (Marigold) is unreadable as text. */
+/** One look for every chart tooltip. The z-index keeps it above the donut's centre label; the item color stays ink because a stage color (Marigold) is unreadable as text. */
 export const TOOLTIP = {
   contentStyle: {
     borderRadius: 10,
+    background: "var(--raised)",
     border: 0,
-    boxShadow: "0 4px 16px rgba(7,59,76,.18)",
+    boxShadow: "var(--tooltip-shadow)",
     color: INK,
   },
   itemStyle: { color: INK },

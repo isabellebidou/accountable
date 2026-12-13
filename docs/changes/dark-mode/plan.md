@@ -41,6 +41,7 @@ All paths under `frontend/src/` unless they start elsewhere.
 | Alert background | `#3a0f1a` |
 | Cerulean tile / delete button (white text) | `#0b6a8a` / `#c42a53` |
 | Won stage, revenue line | `#cdd8db` |
+| Buttons (other than primary and delete confirmation), chart tooltips | `#073b4c` |
 | Badge fills (New, Qualified, Proposal, Negotiation, Won, Lost) | `#0a3d30`, `#40320c`, `#41221a`, `#0c3342`, `#24363d`, `#1c2a30` |
 | Column tints (same order) | `#06241d`, `#261e08`, `#271510`, `#082029`, `#17262c`, `#10191d` |
 

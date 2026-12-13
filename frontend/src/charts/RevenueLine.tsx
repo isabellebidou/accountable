@@ -55,9 +55,14 @@ export default function RevenueLine({ months }: { months: MonthFigures[] }) {
             dataKey="revenue"
             stroke={INK}
             strokeWidth={3}
-            fill="#E7EEF0"
+            fill="var(--area-fill)"
             fillOpacity={1}
-            dot={{ r: 5, fill: "#fff", stroke: INK, strokeWidth: 2.5 }}
+            dot={{
+              r: 5,
+              fill: "var(--surface)",
+              stroke: INK,
+              strokeWidth: 2.5,
+            }}
             activeDot={{ r: 6 }}
             isAnimationActive={false}
           >

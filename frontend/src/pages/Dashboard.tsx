@@ -36,7 +36,10 @@ function Tile({
   return (
     <section
       className="tile"
-      style={{ background: color, color: light ? "#fff" : "var(--ink)" }}
+      style={{
+        background: color,
+        color: light ? "var(--on-strong)" : "var(--on-accent)",
+      }}
     >
       <b>{title}</b>
       <span className="tile-figure mono">{figure}</span>
@@ -112,7 +115,7 @@ export default function Dashboard() {
           title="Deals won"
           figure={String(data.deals_won)}
           note="Last 6 months"
-          color="var(--cerulean)"
+          color="var(--cerulean-tile)"
           light
         />
       </div>

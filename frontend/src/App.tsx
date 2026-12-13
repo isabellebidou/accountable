@@ -11,7 +11,6 @@ import Deals from "./pages/Deals";
 import Pipeline from "./pages/Pipeline";
 import OrganizationDetail from "./pages/OrganizationDetail";
 import Organizations from "./pages/Organizations";
-import "./styles/tokens.css";
 import "./styles/app.css";
 
 const newQueryClient = () =>

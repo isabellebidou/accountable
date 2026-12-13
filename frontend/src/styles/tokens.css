@@ -7,23 +7,85 @@
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/700.css";
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 :root {
-  --ink: #073b4c;
-  --page: #f0f4f5;
+  color-scheme: light;
+
+  /* Brand */
   --green: #06d6a0;
   --marigold: #ffc145;
   --coral: #f78c6b;
   --cerulean: #118ab2;
   --raspberry: #ef476f;
   --grey: #8da2a9;
-  --green-text: #067a5e;
-  --marigold-text: #8a5a00;
-  --coral-text: #b4452a;
-  --raspberry-text: #c42a53;
-  --mute: #4a6772;
-  --line: #e3eaec;
-  --alert-bg: #feecf1;
-  --shadow: 0 1px 2px rgba(7, 59, 76, 0.06), 0 6px 18px rgba(7, 59, 76, 0.05);
+
+  /* Surfaces and text */
+  --page: light-dark(#f0f4f5, #04232e);
+  --surface: light-dark(#fff, #000);
+  --ink: light-dark(#073b4c, #cdd8db);
+  --raised: light-dark(#fff, #073b4c); /* buttons and tooltips */
+  --mute: light-dark(#4a6772, #8da2a9);
+  --line: light-dark(#e3eaec, #16313b);
+  --input-line: light-dark(#cfdadd, #35515c);
+  --row-hover: light-dark(#f6f9fa, #0b1a20);
+  --chip: light-dark(#eef3f4, #16313b);
+  --add-hover: light-dark(rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.7));
+  --backdrop: light-dark(rgba(7, 59, 76, 0.35), rgba(0, 0, 0, 0.6));
+
+  /* Color as text */
+  --green-text: light-dark(#067a5e, #06d6a0);
+  --marigold-text: light-dark(#8a5a00, #ffc145);
+  --coral-text: light-dark(#b4452a, #f78c6b);
+  --raspberry-text: light-dark(#c42a53, #ff7a98);
+  --alert-bg: light-dark(#feecf1, #3a0f1a);
+
+  /* Fills that carry text. --on-accent is for green, marigold and coral. */
+  --on-accent: #073b4c;
+  --on-strong: #fff;
+  --cerulean-tile: light-dark(#118ab2, #0b6a8a);
+  --danger: light-dark(#ef476f, #c42a53);
+
+  /* Stage badges, pipeline columns and timeline icons */
+  --badge-new: light-dark(#cff7ea, #0a3d30);
+  --badge-qualified: light-dark(#fff0cc, #40320c);
+  --badge-proposal: light-dark(#fde3da, #41221a);
+  --badge-negotiation: light-dark(#d5ebf3, #0c3342);
+  --badge-won: light-dark(#dbe4e7, #24363d);
+  --badge-lost: light-dark(#e9eef0, #1c2a30);
+  --column-new: light-dark(#e6faf4, #06241d);
+  --column-qualified: light-dark(#fff6df, #261e08);
+  --column-proposal: light-dark(#feede7, #271510);
+  --column-negotiation: light-dark(#e3f1f6, #082029);
+  --column-won: light-dark(#e4ebed, #17262c);
+  --column-lost: light-dark(#eef2f3, #10191d);
+  --move-bg: light-dark(#dceff5, #0c3342);
+  --move-text: light-dark(#0b6a8a, #5cc4e4);
+  --call-bg: light-dark(#e1faf3, #0a3d30);
+  --mail-bg: light-dark(#fff3d9, #40320c);
+  --note-bg: light-dark(#fde7e0, #41221a);
+
+  /* Charts */
+  --area-fill: light-dark(#e7eef0, #16313b);
+  --bar-hover: light-dark(rgba(7, 59, 76, 0.05), rgba(205, 216, 219, 0.08));
+
+  /* Shadows */
+  --shadow:
+    0 1px 2px light-dark(rgba(7, 59, 76, 0.06), rgba(0, 0, 0, 0.18)),
+    0 6px 18px light-dark(rgba(7, 59, 76, 0.05), rgba(0, 0, 0, 0.15));
+  --card-shadow:
+    0 1px 2px light-dark(rgba(7, 59, 76, 0.07), rgba(0, 0, 0, 0.21)),
+    0 3px 10px light-dark(rgba(7, 59, 76, 0.04), rgba(0, 0, 0, 0.12));
+  --lift-shadow: 0 10px 28px
+    light-dark(rgba(7, 59, 76, 0.22), rgba(0, 0, 0, 0.66));
+  --side-shadow: -8px 0 30px
+    light-dark(rgba(7, 59, 76, 0.15), rgba(0, 0, 0, 0.45));
+  --dialog-shadow: 0 20px 60px
+    light-dark(rgba(7, 59, 76, 0.3), rgba(0, 0, 0, 0.7));
+  --tooltip-shadow: 0 4px 16px
+    light-dark(rgba(7, 59, 76, 0.18), rgba(0, 0, 0, 0.54));
 
   --font-body: "Instrument Sans", system-ui, sans-serif;
   --font-serif: "Instrument Serif", serif;

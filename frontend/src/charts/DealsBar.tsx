@@ -40,7 +40,7 @@ export default function DealsBar({ months }: { months: MonthFigures[] }) {
             allowDecimals={false}
           />
           <Tooltip
-            cursor={{ fill: "rgba(7,59,76,.05)" }}
+            cursor={{ fill: "var(--bar-hover)" }}
             formatter={(v) => [String(v), "Deals won"]}
             labelFormatter={(_l, items) =>
               monthYear(items?.[0]?.payload?.month ?? "")
@@ -49,7 +49,7 @@ export default function DealsBar({ months }: { months: MonthFigures[] }) {
           />
           <Bar
             dataKey="deals"
-            fill="#F78C6B"
+            fill="var(--coral)"
             radius={[6, 6, 2, 2]}
             maxBarSize={34}
             isAnimationActive={false}

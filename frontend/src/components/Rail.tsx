@@ -1,5 +1,6 @@
 import { Building2, LayoutDashboard, Tag as TagIcon, User } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
 // The mockup's three-column board mark; lucide's Kanban draws thin bars that read as a glitch at this size.
 function Board({
@@ -56,6 +57,7 @@ export default function Rail() {
             </NavLink>
           ))}
         </nav>
+        <ThemeToggle />
       </div>
     </aside>
   );
