@@ -23,6 +23,8 @@
 - Data (organizations, contacts, deals and the rest) is confidential: only users in the owning team can access it.
 - Users can export organizations and contacts to CSV and Excel.
 - Admins can bulk import teams or users, organizations and contacts.
+- The dark mode toggle is not visible on a phone held in landscape.
+- In dark mode, the greenish column colors on the pipeline (New, Negotiation, Won, Lost) are too dark.
 
 ## How to run
 
