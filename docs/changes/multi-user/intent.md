@@ -21,6 +21,7 @@ A small team shares one Accountable on the web. Everyone signs in and works on t
 - Sample data shows as added by "Sample data".
 - Supabase is filled with the sample data on first start only, when it has none. `npm run seed` resets a local SQLite database and refuses to touch Supabase.
 - The end-to-end tests and ui-check sign in without anyone's real password and never touch Supabase. CI needs no secrets.
+- `.claude/agents/ui-check.md` is updated when the feature is built, so it says how to sign in and covers the sign-in screen, search and user menu.
 - Search ignores case and works the same on SQLite and Postgres.
 - The theme moves from the dark mode button into the menu. System follows the device's setting.
 - Accountable now needs an internet connection, for Supabase. The tests still run without one.

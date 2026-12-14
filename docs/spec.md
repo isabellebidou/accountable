@@ -8,27 +8,29 @@ A small business keeps track of its customers and sales in spreadsheets, inboxes
 
 ## The product
 
-Accountable is a sales CRM for one person, running on their own computer. It is meant to grow into a full Business OS, including ERP. It is also a course project and a showcase, so it comes with realistic sample data.
+Accountable is a sales CRM that a small team shares on the web. It is meant to grow into a full Business OS, including ERP. It is also a course project and a showcase, so it comes with realistic sample data.
 
-- One salesperson uses it every day. A few hundred records of each type is the most it needs to handle, so tables have no pagination.
-- No other systems are involved.
-- It has no sign-in, user accounts or several users; no AI features; no email, calendar or phone integrations; no currency but US dollars; no reports beyond the dashboard; no tags or custom fields; no changing the pipeline stages; no importing or exporting data.
+- A small team uses it every day. Everyone signs in and works on the same records, and each record shows who added it. A few hundred records of each type is the most it needs to handle, so tables have no pagination.
+- It uses Supabase for sign-in and the database, and runs on Render. No other systems are involved.
+- It has no sign-up page, password reset or sign-in with Google or magic links; no roles or permissions; no AI features; no email, calendar or phone integrations; no currency but US dollars; no reports beyond the dashboard; no tags or custom fields; no changing the pipeline stages; no importing or exporting data.
 
 ## Screens
 
-Five sections: Dashboard (the landing page), Organizations, Contacts, Deals and Pipeline. An address that matches no screen says "Page not found."
+Five sections: Dashboard (the landing page), Organizations, Contacts, Deals and Pipeline. A top bar holds a search box and a user menu. Signed out, every address shows the sign-in screen. Signed in, an address that matches no screen says "Page not found."
 
 ## Areas
 
 | File | What it covers |
 | --- | --- |
+| [accounts](specs/accounts.md) | Signing in and out, the user menu, who added and changed records |
+| [search](specs/search.md) | The search box in the top bar |
 | [organizations](specs/organizations.md) | Fields, table, record page and deleting |
 | [contacts](specs/contacts.md) | Fields, leads, table, record page and deleting |
 | [deals](specs/deals.md) | Fields, stages, probability, close dates, late and "Needs contact", expected revenue, table, record page, form |
 | [activities](specs/activities.md) | Notes, calls and emails, stage-change entries, follow-ups, timelines |
 | [pipeline](specs/pipeline.md) | The board: columns, cards, dragging, totals |
 | [dashboard](specs/dashboard.md) | Stat tiles, charts, follow-ups, recent activity |
-| [shared](specs/shared.md) | Value checks, and what tables, record pages, forms and deleting have in common |
-| [look-and-feel](specs/look-and-feel.md) | Type, color, charts, money, tone, navigation, screen sizes, light and dark mode |
-| [technical](specs/technical.md) | Running it, architecture, data model, API, sample data |
+| [shared](specs/shared.md) | Value checks, working together, and what tables, record pages, forms and deleting have in common |
+| [look-and-feel](specs/look-and-feel.md) | Type, color, charts, money, tone, navigation, top bar, screen sizes, themes |
+| [technical](specs/technical.md) | Running it, deploying, architecture, data model, API, sample data |
 | [testing](specs/testing.md) | Test suites and checks |

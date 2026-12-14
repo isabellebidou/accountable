@@ -10,11 +10,13 @@ The brand guidelines take priority over general design guidance. The layout foll
 - **Charts.** Labels where they fit, no 3D, no gradient fills, faint gridlines, 12px ink axis text. Color is never the only way to tell series apart. Tooltips have ink text on the panel color in light mode and on Midnight in dark mode, and sit above everything else.
 - **Money** always carries its currency: "$48,000 USD" in tables, cards and totals, "$48k" on charts, which say "USD" alongside.
 - **Tone.** Plain business English, short labels, no exclamation marks. Empty states say what to do.
-- **Navigation.** A floating icon rail on the left with the Accountable mark, an icon for each section, named by tooltip and accessible label, and the mode toggle. The current section has an ink fill with its icon in the panel color.
-- **Screen sizes.** Designed for 1280px and up; 1024px works. Below 720px (phones) the rail becomes a bottom bar, the page is one column, and tables and the board scroll inside their own panel.
+- **Navigation.** A floating icon rail on the left with the Accountable mark, an icon for each section, named by tooltip and accessible label. The current section has an ink fill with its icon in the panel color.
+- **Top bar.** Above the page, to the right of the rail, with no line or fill of its own. The search box is a rounded field in the panel color, and the search results and user menu are panels like the others. The initials button is a circle with an ink fill and initials in the panel color.
+- **Sign-in screen.** One panel in the middle of the page, with no rail or top bar. The title is in Instrument Serif and the button is the primary button.
+- **Screen sizes.** Designed for 1280px and up; 1024px works. Below 720px (phones) the rail becomes a bottom bar, the top bar stays at the top with the search box filling the space beside the initials, the page is one column, and tables and the board scroll inside their own panel.
 
 ## Light and dark mode
 
-Every screen has a toggle that switches between light and dark mode. It sits at the foot of the icon rail (in the bottom bar on phones), shows a sun or moon icon, and is named by tooltip and accessible label. Light is the default. The choice is remembered in the browser, so it survives a reload and a restart. The device's own dark mode setting is not followed.
+The user menu offers the themes Light, Dark and System. System follows the device's setting, and changes with it while the app is open. Light is the default. The choice is remembered in the browser, so it survives a reload, a restart and signing out. The sign-in screen uses the remembered choice.
 
-The mode covers everything: screens, side panel, dialogs, form errors and other messages, charts and tooltips.
+The mode covers everything: screens, the sign-in screen, the top bar and its panels, side panel, dialogs, form errors and other messages, charts and tooltips.

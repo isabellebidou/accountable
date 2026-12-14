@@ -12,7 +12,11 @@ Organizations, Contacts and Deals each have a table with a search box, columns t
 
 ## Record pages
 
-Each has the record's fields, with Edit and Delete.
+Each has the record's fields, with Edit and Delete, and shows who added the record and who last changed it (see `accounts.md`).
+
+## Working together
+
+A screen shows other people's changes when it is loaded again. It does not update by itself. When two people edit the same record, the later save wins. Today is the server's date, the same for everyone; on Render that is the date in UTC.
 
 ## Forms and messages
 

@@ -12,7 +12,7 @@
 
 ## Timelines
 
-Timelines are newest first. Activities are logged from a contact or deal page, and can be edited and deleted there. An edited activity stays on the record it belongs to. A follow-up can be marked done and reopened.
+Timelines are newest first, and each entry shows who added it. Activities are logged from a contact or deal page, and can be edited and deleted there. An edited activity stays on the record it belongs to. A follow-up can be marked done and reopened.
 
 ## Form
 
