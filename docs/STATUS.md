@@ -5,7 +5,7 @@
 - Two Claude Code subagents added in `.claude/agents/`: `reviewer` (reviews a branch against `docs/REVIEW.md`; a hook limits its shell to read-only `git` commands and `grep`) and `ui-check` (checks the running app in the browser, changes no code; a hook keeps its screenshots in `.playwright-mcp/`).
 - Dark mode (`docs/changes/dark-mode/`): a toggle on every screen, light by default, remembered in the browser. All colors are tokens in `styles/tokens.css`. Screenshots of the dashboard and pipeline in both modes are in that folder. Reviewed with no Important findings; the hovered point and hover line on the revenue chart still use the chart library's colors.
 - `docs/IMPROVE.md` added: the steps for improving the harness at Deploy, linked from `AGENTS.md`.
-- CI added (`.github/workflows/ci.yml`): every branch push scans for secrets, then runs `npm run check`, and uploads the Playwright report on failure.
+- CI added (`.github/workflows/ci.yml`): every branch push scans for secrets, then runs `npm run check:quick`, which leaves out the end-to-end tests.
 - Hooks added: a lefthook pre-commit hook, and two Claude Code hooks (quick checks at the end of a turn, no edits to `.env`).
 - Docs reorganized: `spec.md` describes the product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`.
 - `npm run check` added: formatting, lint, complexity, types, secrets and tests with 80% unit coverage.
