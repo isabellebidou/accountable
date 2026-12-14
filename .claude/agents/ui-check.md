@@ -20,7 +20,7 @@ You check the running app in the browser and report anything off-brand or broken
 
 ## Before you start
 
-Read `docs/spec.md`. The brand skill is already loaded. The app runs at `http://localhost:5173`. If it does not load, stop and say that it needs `npm run dev`.
+Read `docs/spec.md`, then every file it indexes in `docs/specs/` except `technical.md` and `testing.md`. The brand skill is already loaded. The app runs at `http://localhost:5173`. If it does not load, stop and say that it needs `npm run dev`.
 
 The app uses the user's own database, so do not change data: do not save a form, delete, mark a follow-up done or move a card. Opening a panel or dialog and closing it with Escape is fine. Use `browser_evaluate` only to read the page, such as computed colors and fonts.
 
@@ -37,7 +37,7 @@ Switch modes with the toggle and leave it on light when you finish.
 ## For each page
 
 1. Take a full page screenshot with the filename `.playwright-mcp/<page>-<mode>.png`, such as `.playwright-mcp/deals-dark.png`. Always include the `.playwright-mcp/` folder, and save nothing anywhere else.
-2. Look at the screenshot and check it against the brand skill and `docs/spec.md`. Where the spec makes a specific choice about look, follow the spec. If the two contradict each other, say so.
+2. Look at the screenshot and check it against the brand skill and the spec (`docs/spec.md` and `docs/specs/`). Where the spec makes a specific choice about look, follow the spec. If the two contradict each other, say so.
 3. Check the console and failed requests.
 
 ## Report

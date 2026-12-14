@@ -2,6 +2,7 @@
 
 ## Done
 
+- Spec split by product area: `docs/spec.md` is a summary with an index, and the detail is in `docs/specs/`.
 - Two Claude Code subagents added in `.claude/agents/`: `reviewer` (reviews a branch against `docs/REVIEW.md`; a hook limits its shell to read-only `git` commands and `grep`) and `ui-check` (checks the running app in the browser, changes no code; a hook keeps its screenshots in `.playwright-mcp/`).
 - Dark mode (`docs/changes/dark-mode/`): a toggle on every screen, light by default, remembered in the browser. All colors are tokens in `styles/tokens.css`. Screenshots of the dashboard and pipeline in both modes are in that folder. Reviewed with no Important findings; the hovered point and hover line on the revenue chart still use the chart library's colors.
 - `docs/IMPROVE.md` added: the steps for improving the harness at Deploy, linked from `AGENTS.md`.
@@ -60,7 +61,7 @@ Run `npm run seed`, then `npm run dev`, open the app with the console open.
 - A new color goes in `styles/tokens.css` with a light and a dark value (`light-dark()`). `index.html` links that file and sets the mode before the first paint, so a reload in dark mode does not flash.
 - The dark mode contrast tests use axe, which cannot judge SVG chart text or rows scrolled out of view. A separate test checks the chart colors.
 - Deleting a contact keeps its deals but leaves them without a main contact. Any deal without one is flagged "Needs contact" in the table, on the card and on the dashboard.
-- Brand colors are fills only. Text uses the darkened colors in `spec.md`. Fonts come from `@fontsource`, so the app works offline.
+- Brand colors are fills only. Text uses the darkened colors in `specs/look-and-feel.md`. Fonts come from `@fontsource`, so the app works offline.
 - Stage changes are stored as `stage_change` activities. The funnel counts a deal toward every stage up to its current one, Lost excluded.
 - The browser never works out "today" or "late" on its own: the backend sends `late`, `overdue` and `today`.
 - Pipeline drag and drop uses dnd-kit with pointer-based collision detection. Using `closestCorners` made a card flip between two columns forever (Maximum update depth); keep the pointer-only detection for mouse and touch in `Pipeline.tsx` (`closestCorners` is used for keyboard drags only).
