@@ -12,3 +12,6 @@ Run this at Deploy, after the review fixes and before the merge.
 - dark-mode: a library's default colors got past the color tokens (Recharts hover dot and line cursor).
 - dark-mode: buttons and tooltips passed the contrast tests but could not be seen on black. Found by eye.
 - dark-mode: the plan's table of files left out two files that the build changed.
+- multi-user: startup ran the migration and seed before the settings check, so a bad `SUPABASE_URL` still wrote to the database before the refusal. Config checks should come before any side effect.
+- multi-user: a blocking network call (`PyJWKClient`, JWKS fetch) was left on its default 30 s timeout inside a sync dependency.
+- multi-user: behavior before sign-in (the sign-in screen's theme) was not covered by the spec.
