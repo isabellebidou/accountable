@@ -1,8 +1,10 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import AuthGate from "./auth/AuthGate";
 import EmptyState from "./components/EmptyState";
 import Rail from "./components/Rail";
+import TopBar from "./components/TopBar";
 import Dashboard from "./pages/Dashboard";
 import ContactDetail from "./pages/ContactDetail";
 import Contacts from "./pages/Contacts";
@@ -23,28 +25,33 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <div className="app">
-          <Rail />
-          <main>
-            <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/organizations" element={<Organizations />} />
-              <Route
-                path="/organizations/:id"
-                element={<OrganizationDetail />}
-              />
-              <Route path="/contacts" element={<Contacts />} />
-              <Route path="/contacts/:id" element={<ContactDetail />} />
-              <Route path="/deals" element={<Deals />} />
-              <Route path="/deals/:id" element={<DealDetail />} />
-              <Route path="/pipeline" element={<Pipeline />} />
-              <Route
-                path="*"
-                element={<EmptyState>Page not found.</EmptyState>}
-              />
-            </Routes>
-          </main>
-        </div>
+        <AuthGate>
+          <div className="app">
+            <Rail />
+            <div className="shell">
+              <TopBar />
+              <main>
+                <Routes>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/organizations" element={<Organizations />} />
+                  <Route
+                    path="/organizations/:id"
+                    element={<OrganizationDetail />}
+                  />
+                  <Route path="/contacts" element={<Contacts />} />
+                  <Route path="/contacts/:id" element={<ContactDetail />} />
+                  <Route path="/deals" element={<Deals />} />
+                  <Route path="/deals/:id" element={<DealDetail />} />
+                  <Route path="/pipeline" element={<Pipeline />} />
+                  <Route
+                    path="*"
+                    element={<EmptyState>Page not found.</EmptyState>}
+                  />
+                </Routes>
+              </main>
+            </div>
+          </div>
+        </AuthGate>
       </BrowserRouter>
     </QueryClientProvider>
   );

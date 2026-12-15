@@ -1,7 +1,9 @@
+import os
 import random
 from datetime import date, timedelta
 
-from sqlalchemy import Engine, insert
+from dotenv import load_dotenv
+from sqlalchemy import Connection, Engine, func, insert, select
 
 from . import db, rules
 
@@ -224,17 +226,40 @@ def build(today: date) -> dict[str, list[dict]]:
     }
 
 
-def seed(engine: Engine, today: date | None = None) -> None:
+def write_sample(conn: Connection, today: date | None = None) -> None:
     """Replace everything in the database with the sample data."""
     data = build(today or rules.today())
+    for table in reversed(db.metadata.sorted_tables):
+        conn.execute(table.delete())
+    for name in ("organizations", "contacts", "deals", "activities"):
+        conn.execute(insert(db.metadata.tables[name]), data[name])
+    if conn.dialect.name == "postgresql":
+        _move_sequences_on(conn)
+
+
+def _move_sequences_on(conn: Connection) -> None:
+    """The sample rows have their own ids, so the next new id has to come after them."""
+    for name in ("organizations", "contacts", "deals", "activities"):
+        table = db.metadata.tables[name]
+        sequence = func.pg_get_serial_sequence(name, "id")
+        conn.execute(select(func.setval(sequence, func.max(table.c.id))))
+
+
+def seed(engine: Engine, today: date | None = None) -> None:
     with engine.begin() as conn:
-        for table in reversed(db.metadata.sorted_tables):
-            conn.execute(table.delete())
-        for name in ("organizations", "contacts", "deals", "activities"):
-            conn.execute(insert(db.metadata.tables[name]), data[name])
+        write_sample(conn, today)
 
 
-if __name__ == "__main__":
+def main() -> None:
+    load_dotenv()
+    if "ACCOUNTABLE_DB" not in os.environ and os.environ.get("DATABASE_URL"):
+        raise SystemExit(
+            "Refusing to reset the database in DATABASE_URL. Seed only resets SQLite."
+        )
     engine, _ = db.init_db()
     seed(engine)
     print(f"Sample data written to {db.db_path()}")
+
+
+if __name__ == "__main__":
+    main()

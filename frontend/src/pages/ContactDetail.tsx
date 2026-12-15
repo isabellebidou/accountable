@@ -11,6 +11,7 @@ import LoadError from "../components/LoadError";
 import LinkedList from "../components/LinkedList";
 import Money from "../components/Money";
 import PageHeader from "../components/PageHeader";
+import RecordBy from "../components/RecordBy";
 import SidePanel from "../components/SidePanel";
 import ContactForm from "../forms/ContactForm";
 import { formatDate } from "../lib/format";
@@ -84,6 +85,7 @@ export default function ContactDetail() {
             <dd>{contact.phone || "Not set"}</dd>
           </div>
         </dl>
+        <RecordBy record={contact} />
       </section>
 
       <LinkedList

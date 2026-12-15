@@ -1,9 +1,11 @@
+import { WHO } from "../test/fixtures";
 import type { Deal, Stage } from "../types";
 import { column, moveDeal } from "./reorder";
 
 function deal(id: number, stage: Stage, position: number): Deal {
   return {
     id,
+    ...WHO,
     name: `D${id}`,
     organization_id: 1,
     organization_name: "Acme",

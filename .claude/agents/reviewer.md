@@ -22,7 +22,7 @@ A hook blocks everything else. Run one command at a time, with no pipes, redirec
 ## Steps
 
 1. Read `docs/REVIEW.md` and follow it. It sets the passes, what counts as Important and the limit on nits.
-2. Read `AGENTS.md`, `docs/spec.md`, `docs/STANDARDS.md` and `docs/changes/<branch name>/plan.md`. If there is no plan for this branch, say so in the report.
+2. Read `AGENTS.md`, `docs/spec.md`, `docs/STANDARDS.md` and `docs/changes/<branch name>/plan.md`. If there is no plan for this branch, say so in the report. Then read the files in `docs/specs/` for the areas the change touches, using the index in `docs/spec.md`.
 3. Find the changes: `git diff main...HEAD` for what is committed, `git diff HEAD` for what is not, and `git status` for new files, which you read directly. Review all of them. If the user names another branch or base, use that.
 4. Make a separate pass for each pass in `docs/REVIEW.md`.
 5. Check each finding against the code before reporting it. Leave out what you cannot support.

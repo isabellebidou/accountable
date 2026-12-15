@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import delete, func, insert, select, update
 
 from .. import db, rules
+from ..auth import User
 from ..schemas import DealIn, MoveIn
 from .activities import out as activity_out
 from .activities import timeline_select
@@ -59,7 +60,7 @@ def _check_links(conn, organization_id: int, contact_id: int | None) -> None:
         )
 
 
-def _log_stage_change(conn, deal_id: int, old: str, new: str) -> None:
+def _log_stage_change(conn, deal_id: int, old: str, new: str, user: str) -> None:
     conn.execute(
         insert(a).values(
             type="stage_change",
@@ -67,11 +68,13 @@ def _log_stage_change(conn, deal_id: int, old: str, new: str) -> None:
             description=rules.stage_change_text(old, new),
             occurred_at=rules.today(),
             done=False,
+            created_by=user,
+            updated_by=user,
         )
     )
 
 
-def _place(conn, deal: dict, stage: str, position: int | None) -> None:
+def _place(conn, deal: dict, stage: str, position: int | None, user: str) -> None:
     """Put a deal at a position in a column (the end when position is None), renumbering both columns."""
     target = _column_ids(conn, stage, skip=deal["id"])
     if position is None:
@@ -89,10 +92,15 @@ def _place(conn, deal: dict, stage: str, position: int | None) -> None:
         conn.execute(
             update(d)
             .where(d.c.id == deal["id"])
-            .values(stage=stage, probability=probability, close_date=close_date)
+            .values(
+                stage=stage,
+                probability=probability,
+                close_date=close_date,
+                updated_by=user,
+            )
         )
         _renumber(conn, _column_ids(conn, deal["stage"], skip=deal["id"]))
-        _log_stage_change(conn, deal["id"], deal["stage"], stage)
+        _log_stage_change(conn, deal["id"], deal["stage"], stage, user)
     _renumber(conn, target)
 
 
@@ -105,7 +113,7 @@ def list_deals():
 
 
 @router.post("", status_code=201)
-def create_deal(body: DealIn):
+def create_deal(body: DealIn, user: User):
     with db.get_engine().begin() as conn:
         _check_links(conn, body.organization_id, body.contact_id)
         probability, close_date = rules.apply_stage(
@@ -116,6 +124,8 @@ def create_deal(body: DealIn):
             "probability": probability,
             "close_date": close_date,
             "position": position,
+            "created_by": user,
+            "updated_by": user,
         }
         new_id = conn.execute(insert(d).values(**values).returning(d.c.id)).scalar_one()
         return _one(conn, new_id)
@@ -128,7 +138,7 @@ def read_deal(deal_id: int):
 
 
 @router.put("/{deal_id}")
-def update_deal(deal_id: int, body: DealIn):
+def update_deal(deal_id: int, body: DealIn, user: User):
     with db.get_engine().begin() as conn:
         old = get_or_404(conn, d, deal_id)
         contact_id = body.contact_id
@@ -145,6 +155,7 @@ def update_deal(deal_id: int, body: DealIn):
             "contact_id": contact_id,
             "value": body.value,
             "close_date": body.close_date,
+            "updated_by": user,
         }
         if (
             body.close_date is None
@@ -161,7 +172,7 @@ def update_deal(deal_id: int, body: DealIn):
         conn.execute(update(d).where(d.c.id == deal_id).values(**fields))
         if stage_changed:
             # same code as a drag: new probability, close date for Won and Lost, end of the new column, log entry
-            _place(conn, get_or_404(conn, d, deal_id), body.stage, None)
+            _place(conn, get_or_404(conn, d, deal_id), body.stage, None, user)
             if body.probability is not None:  # typed together with the new stage
                 conn.execute(
                     update(d)
@@ -172,10 +183,10 @@ def update_deal(deal_id: int, body: DealIn):
 
 
 @router.post("/{deal_id}/move")
-def move_deal(deal_id: int, body: MoveIn):
+def move_deal(deal_id: int, body: MoveIn, user: User):
     with db.get_engine().begin() as conn:
         deal = get_or_404(conn, d, deal_id)
-        _place(conn, deal, body.stage, body.position)
+        _place(conn, deal, body.stage, body.position, user)
         return _one(conn, deal_id)
 
 

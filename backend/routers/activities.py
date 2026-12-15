@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import delete, insert, select, update
 
 from .. import db, rules
+from ..auth import User
 from ..schemas import ActivityIn, DoneIn
 from .common import get_or_404, require_exists
 
@@ -58,12 +59,13 @@ def list_activities():
 
 
 @router.post("", status_code=201)
-def create_activity(body: ActivityIn):
+def create_activity(body: ActivityIn, user: User):
     with db.get_engine().begin() as conn:
         _check(conn, body)
         values = body.model_dump()
         if values["follow_up_date"] is None:
             values["done"] = False
+        values |= {"created_by": user, "updated_by": user}
         new_id = conn.execute(insert(a).values(**values).returning(a.c.id)).scalar_one()
         return _one(conn, new_id)
 
@@ -75,26 +77,31 @@ def read_activity(activity_id: int):
 
 
 @router.put("/{activity_id}")
-def update_activity(activity_id: int, body: ActivityIn):
+def update_activity(activity_id: int, body: ActivityIn, user: User):
     with db.get_engine().begin() as conn:
         _editable(conn, activity_id)
         _check(conn, body)
         values = body.model_dump()
         if values["follow_up_date"] is None:
             values["done"] = False
+        values["updated_by"] = user
         conn.execute(update(a).where(a.c.id == activity_id).values(**values))
         return _one(conn, activity_id)
 
 
 @router.patch("/{activity_id}/done")
-def mark_done(activity_id: int, body: DoneIn):
+def mark_done(activity_id: int, body: DoneIn, user: User):
     with db.get_engine().begin() as conn:
         row = _editable(conn, activity_id)
         if row["follow_up_date"] is None:
             raise HTTPException(
                 422, "Only an activity with a follow-up date can be marked done"
             )
-        conn.execute(update(a).where(a.c.id == activity_id).values(done=body.done))
+        conn.execute(
+            update(a)
+            .where(a.c.id == activity_id)
+            .values(done=body.done, updated_by=user)
+        )
         return _one(conn, activity_id)
 
 

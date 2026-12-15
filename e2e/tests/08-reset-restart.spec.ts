@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { resolve } from "node:path";
 import { expect as pwExpect } from "@playwright/test";
-import { expect, resetData, test } from "../helpers";
+import { expect, resetData, signInToken, test } from "../helpers";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const TODAY = "2027-01-15";
@@ -44,7 +44,7 @@ const DB = resolve(ROOT, "data/e2e-restart.db");
 function startBackend(): ChildProcess {
   return spawn("uv", ["run", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", String(PORT)], {
     cwd: ROOT,
-    env: { ...process.env, ACCOUNTABLE_DB: DB, ACCOUNTABLE_TODAY: TODAY },
+    env: { ...process.env, ACCOUNTABLE_DB: DB, ACCOUNTABLE_TODAY: TODAY, SUPABASE_URL: "http://127.0.0.1:8767" },
     stdio: "ignore",
     detached: process.platform !== "win32",
   });
@@ -60,7 +60,8 @@ async function stopBackend(proc: ChildProcess) {
 async function waitUntilUp() {
   for (let i = 0; i < 100; i++) {
     try {
-      if ((await fetch(`http://127.0.0.1:${PORT}/api/health`)).ok) return;
+      await fetch(`http://127.0.0.1:${PORT}/api/health`); // any answer, even 401, means it is up
+      return;
     } catch {
       /* not up yet */
     }
@@ -69,13 +70,16 @@ async function waitUntilUp() {
   throw new Error("backend did not start");
 }
 
-const api = (path: string, init?: RequestInit) => fetch(`http://127.0.0.1:${PORT}${path}`, init);
+let token = "";
+const api = (path: string, init: RequestInit = {}) =>
+  fetch(`http://127.0.0.1:${PORT}${path}`, { ...init, headers: { ...init.headers, Authorization: `Bearer ${token}` } });
 const json = { "Content-Type": "application/json" };
 
 test("changes are still there after the app is stopped and started again", async () => {
   const { rmSync } = await import("node:fs");
   rmSync(DB, { force: true });
 
+  token = await signInToken();
   let proc = startBackend();
   try {
     await waitUntilUp();

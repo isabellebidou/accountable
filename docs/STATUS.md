@@ -2,6 +2,8 @@
 
 ## Done
 
+- Sign-in, search and a user menu (`docs/changes/multi-user/`), all four phases built and checked here: Alembic migrations on SQLite and Postgres, sign-in with Supabase Auth (the backend checks the token on every route), who added and changed each record, search, the user menu with Light, Dark and System, and `render.yaml` with the built app served by FastAPI. Not done: the deploy to Render, and the rest of the by-hand run on Supabase (see `docs/specs/testing.md`). Done by hand: the Data API is off, and the publishable key is refused for reading and for sign-up. Row level security is on, see below.
+- Spec split by product area: `docs/spec.md` is a summary with an index, and the detail is in `docs/specs/`.
 - Two Claude Code subagents added in `.claude/agents/`: `reviewer` (reviews a branch against `docs/REVIEW.md`; a hook limits its shell to read-only `git` commands and `grep`) and `ui-check` (checks the running app in the browser, changes no code; a hook keeps its screenshots in `.playwright-mcp/`).
 - Dark mode (`docs/changes/dark-mode/`): a toggle on every screen, light by default, remembered in the browser. All colors are tokens in `styles/tokens.css`. Screenshots of the dashboard and pipeline in both modes are in that folder. Reviewed with no Important findings; the hovered point and hover line on the revenue chart still use the chart library's colors.
 - `docs/IMPROVE.md` added: the steps for improving the harness at Deploy, linked from `AGENTS.md`.
@@ -18,13 +20,12 @@
 
 ## Ideas for later
 
-- Log in to see the data, and log out.
 - Teams, each with its own users.
 - Each team has at least one team leader or admin who can add users.
 - Data (organizations, contacts, deals and the rest) is confidential: only users in the owning team can access it.
 - Users can export organizations and contacts to CSV and Excel.
 - Admins can bulk import teams or users, organizations and contacts.
-- The dark mode toggle is not visible on a phone held in landscape.
+- Row level security is on for all five Supabase tables (migration `0003`, applied and confirmed with the advisors; the "RLS enabled, no policy" notice is expected). Supabase's Data API is also turned off in its dashboard: a request with the publishable key gets no rows, and sign-ups are refused ("Signups not allowed for this instance"). Both were checked by hand. The one open advisor warning is leaked password protection, off in Auth.
 - In dark mode, the greenish column colors on the pipeline (New, Negotiation, Won, Lost) are too dark.
 
 ## How to run
@@ -33,8 +34,10 @@ Prerequisites: Node.js 24 or later, `uv` with Python 3.12, [gitleaks](https://gi
 
 ```
 npm install      # once; also sets up the git pre-commit hook
-npm run dev      # starts the backend and the frontend, then open http://localhost:5173
-npm run seed     # resets the database to the sample data
+npm run dev      # backend and frontend on the settings in .env (copy .env.example), then open http://localhost:5173
+npm run dev:test # the same on a local stand-in for Supabase, no .env or internet: http://127.0.0.1:5174, sign in as test.user@example.com / accountable-test
+npm run build    # builds the frontend; then `npm start` runs it as Render does, at http://127.0.0.1:8000
+npm run seed     # resets a local SQLite database to the sample data
 npm test         # pytest, Vitest and Playwright; needs nothing else running
 npm run check    # all checks, then npm test
 npm run check:quick  # the same without the end-to-end tests
@@ -60,7 +63,7 @@ Run `npm run seed`, then `npm run dev`, open the app with the console open.
 - A new color goes in `styles/tokens.css` with a light and a dark value (`light-dark()`). `index.html` links that file and sets the mode before the first paint, so a reload in dark mode does not flash.
 - The dark mode contrast tests use axe, which cannot judge SVG chart text or rows scrolled out of view. A separate test checks the chart colors.
 - Deleting a contact keeps its deals but leaves them without a main contact. Any deal without one is flagged "Needs contact" in the table, on the card and on the dashboard.
-- Brand colors are fills only. Text uses the darkened colors in `spec.md`. Fonts come from `@fontsource`, so the app works offline.
+- Brand colors are fills only. Text uses the darkened colors in `specs/look-and-feel.md`. Fonts come from `@fontsource`, so the app works offline.
 - Stage changes are stored as `stage_change` activities. The funnel counts a deal toward every stage up to its current one, Lost excluded.
 - The browser never works out "today" or "late" on its own: the backend sends `late`, `overdue` and `today`.
 - Pipeline drag and drop uses dnd-kit with pointer-based collision detection. Using `closestCorners` made a card flip between two columns forever (Maximum update depth); keep the pointer-only detection for mouse and touch in `Pipeline.tsx` (`closestCorners` is used for keyboard drags only).

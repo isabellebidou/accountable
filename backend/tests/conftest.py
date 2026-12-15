@@ -2,11 +2,18 @@ from datetime import date
 
 import pytest
 from fastapi.testclient import TestClient
+from jwt import PyJWKClient
 from sqlalchemy import insert
 
 from backend import db
+from backend.tests import auth_stand_in
 
 TODAY = date(2027, 1, 15)
+SUPABASE_URL = "https://test.supabase.invalid"
+
+
+def signed_in(email: str = auth_stand_in.EMAIL) -> dict:
+    return {"Authorization": f"Bearer {auth_stand_in.make_token(email)}"}
 
 
 @pytest.fixture(autouse=True)
@@ -14,7 +21,13 @@ def test_db(tmp_path, monkeypatch):
     """Every test gets its own empty database file and a fixed today."""
     monkeypatch.setenv("ACCOUNTABLE_DB", str(tmp_path / "test.db"))
     monkeypatch.setenv("ACCOUNTABLE_TODAY", TODAY.isoformat())
-    engine, _ = db.init_db()
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.setenv("SUPABASE_URL", SUPABASE_URL)
+    # the test key stands in for Supabase's, so no request leaves this computer
+    monkeypatch.setattr(
+        PyJWKClient, "fetch_data", lambda _self: {"keys": [auth_stand_in.JWK]}
+    )
+    engine, _ = db.init_db(seed_new=False)
     yield engine
     engine.dispose()
 
@@ -28,7 +41,7 @@ def engine(test_db):
 def client(test_db):
     from backend.main import app
 
-    with TestClient(app, base_url="http://127.0.0.1") as c:
+    with TestClient(app, base_url="http://127.0.0.1", headers=signed_in()) as c:
         yield c
 
 

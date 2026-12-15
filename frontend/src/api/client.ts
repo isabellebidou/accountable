@@ -1,3 +1,5 @@
+import { supabase } from "../auth/supabase";
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -31,16 +33,21 @@ async function request<T>(
   url: string,
   body?: unknown,
 ): Promise<T> {
+  const { data } = await supabase.auth.getSession();
+  const headers: Record<string, string> = {};
+  if (data.session)
+    headers.Authorization = `Bearer ${data.session.access_token}`;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
   const res = await fetch(url, {
     method,
-    headers:
-      body === undefined ? undefined : { "Content-Type": "application/json" },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
+  if (res.status === 401) await supabase.auth.signOut({ scope: "local" });
   if (res.status === 204) return undefined as T;
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(describe(data.detail), res.status);
-  return data as T;
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(describe(payload.detail), res.status);
+  return payload as T;
 }
 
 export const api = {

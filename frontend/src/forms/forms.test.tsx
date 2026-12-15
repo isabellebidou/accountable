@@ -1,3 +1,4 @@
+import { WHO } from "../test/fixtures";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ContactForm from "./ContactForm";
@@ -36,6 +37,7 @@ test("a server error shows in the form", async () => {
 const orgs = [
   {
     id: 1,
+    ...WHO,
     name: "Acme",
     website: null,
     industry: null,
@@ -45,6 +47,7 @@ const orgs = [
   },
   {
     id: 2,
+    ...WHO,
     name: "Globex",
     website: null,
     industry: null,
@@ -56,6 +59,7 @@ const orgs = [
 const people = [
   {
     id: 10,
+    ...WHO,
     name: "Ana",
     email: null,
     phone: null,
@@ -66,6 +70,7 @@ const people = [
   },
   {
     id: 11,
+    ...WHO,
     name: "Ben",
     email: null,
     phone: null,
@@ -76,6 +81,7 @@ const people = [
   },
   {
     id: 12,
+    ...WHO,
     name: "Cy",
     email: null,
     phone: null,

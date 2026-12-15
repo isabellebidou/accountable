@@ -1,5 +1,6 @@
 from datetime import date
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, insert, select
 
@@ -81,3 +82,20 @@ def test_new_database_is_seeded_once_and_changes_persist(engine):
         remaining = count(db.get_engine(), db.organizations)
     with TestClient(app):  # same file, closed and opened again
         assert count(db.get_engine(), db.organizations) == remaining
+
+
+def test_sample_records_are_added_by_sample_data(engine):
+    seed.seed(engine, TODAY)
+    with engine.connect() as conn:
+        for table in db.metadata.sorted_tables:
+            names = conn.execute(select(table.c.created_by, table.c.updated_by)).all()
+            assert set(names) == {(db.SAMPLE_DATA, db.SAMPLE_DATA)}
+
+
+def test_command_refuses_a_database_url_and_changes_nothing(engine, monkeypatch):
+    monkeypatch.delenv("ACCOUNTABLE_DB")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://user:pw@nowhere.invalid/db")
+    monkeypatch.setattr(seed, "load_dotenv", lambda: None)
+    with pytest.raises(SystemExit, match="Refusing"):
+        seed.main()
+    assert count(engine, db.organizations) == 0

@@ -6,7 +6,10 @@
     "e2e"
   ],
   "scripts": {
-    "dev": "concurrently -n api,web -c cyan,magenta \"uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000\" \"npm run dev -w frontend\"",
+    "dev": "concurrently -n api,web -c cyan,magenta \"uv run uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000 --env-file .env\" \"npm run dev -w frontend\"",
+    "dev:test": "node scripts/dev-test.mjs",
+    "build": "npm run build -w frontend",
+    "start": "uv run uvicorn backend.main:app --host 127.0.0.1 --port 8000 --env-file .env",
     "check": "npm run check:static && npm test",
     "check:quick": "npm run check:static && npm run test:unit",
     "check:static": "npm run check:static -w frontend && uv run ruff format --check backend && uv run ruff check backend && uv run ty check backend && gitleaks git . --redact --no-banner && gitleaks dir . --redact --no-banner",

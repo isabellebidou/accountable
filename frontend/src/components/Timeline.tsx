@@ -50,6 +50,7 @@ export default function Timeline({ items, today, showDeal }: Props) {
                     </>
                   )}
                 </span>
+                <span className="muted">Added by {a.created_by}</span>
                 {a.follow_up_date && (
                   <span className={a.overdue ? "follow overdue" : "follow"}>
                     {a.done ? (
