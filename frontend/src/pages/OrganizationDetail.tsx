@@ -10,6 +10,7 @@ import LoadError from "../components/LoadError";
 import LinkedList from "../components/LinkedList";
 import Money from "../components/Money";
 import PageHeader from "../components/PageHeader";
+import RecordBy from "../components/RecordBy";
 import SidePanel from "../components/SidePanel";
 import OrganizationForm from "../forms/OrganizationForm";
 import type { Contact, Deal, Organization } from "../types";
@@ -71,6 +72,7 @@ export default function OrganizationDetail() {
             <dd>{org.notes || "No notes."}</dd>
           </div>
         </dl>
+        <RecordBy record={org} />
       </section>
 
       <div className="grid-2">

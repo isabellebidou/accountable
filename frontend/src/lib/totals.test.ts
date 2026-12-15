@@ -1,3 +1,4 @@
+import { WHO } from "../test/fixtures";
 import type { Deal, Stage } from "../types";
 import { moveDeal } from "./reorder";
 import { openTotals, stageTotals } from "./totals";
@@ -12,6 +13,7 @@ function deal(
   n += 1;
   return {
     id: n,
+    ...WHO,
     name: `D${n}`,
     organization_id: 1,
     organization_name: "Acme",

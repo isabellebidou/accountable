@@ -16,6 +16,20 @@ export function resetData() {
   });
 }
 
+export const EMAIL = "test.user@example.com";
+export const PASSWORD = "accountable-test";
+const AUTH_URL = "http://127.0.0.1:8767";
+
+/** A token from the stand-in, for tests that call the API directly. */
+export async function signInToken(): Promise<string> {
+  const res = await fetch(`${AUTH_URL}/auth/v1/token?grant_type=password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: EMAIL, password: PASSWORD }),
+  });
+  return (await res.json()).access_token;
+}
+
 const LOCAL = new Set(["127.0.0.1", "localhost"]);
 
 /** A page that fails its test on any console error or any request outside localhost. */

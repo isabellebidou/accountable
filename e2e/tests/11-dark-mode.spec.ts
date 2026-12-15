@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Locator, Page } from "@playwright/test";
-import { expect, resetData, test } from "../helpers";
+import { EMAIL, expect, resetData, test } from "../helpers";
 
 test.beforeAll(resetData);
 
@@ -13,7 +13,6 @@ const MIDNIGHT = "rgb(7, 59, 76)";
 
 const background = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-const toggle = (page: Page) => page.getByRole("button", { name: /Switch to (dark|light) mode/ });
 const style = (element: Locator, property: string) => element.evaluate((e, p) => getComputedStyle(e).getPropertyValue(p), property);
 
 async function settle(page: Page, path: string) {
@@ -31,29 +30,13 @@ async function expectReadable(page: Page, where: string) {
 test("the app starts light, even when the browser asks for dark", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
-  await expect(toggle(page)).toHaveAccessibleName("Switch to dark mode");
   expect(await background(page)).toBe(LIGHT_PAGE);
 });
 
-test("the toggle switches to dark and back, and each is remembered after a reload", async ({ page }) => {
-  await page.goto("/");
-  await toggle(page).click();
-  expect(await background(page)).toBe(DARK_PAGE);
-  await page.reload();
-  await expect(toggle(page)).toHaveAccessibleName("Switch to light mode");
-  expect(await background(page)).toBe(DARK_PAGE);
-
-  await toggle(page).click();
-  expect(await background(page)).toBe(LIGHT_PAGE);
-  await page.reload();
-  await expect(toggle(page)).toHaveAccessibleName("Switch to dark mode");
-  expect(await background(page)).toBe(LIGHT_PAGE);
-});
-
-test("the toggle is on every screen", async ({ page }) => {
+test("the user menu is on every screen", async ({ page }) => {
   for (const path of [...SCREENS, "/nowhere"]) {
     await page.goto(path);
-    await expect(toggle(page), path).toBeVisible();
+    await expect(page.getByRole("button", { name: EMAIL }), path).toBeVisible();
   }
 });
 

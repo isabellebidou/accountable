@@ -2,6 +2,7 @@ from fastapi import APIRouter
 from sqlalchemy import delete, func, insert, or_, select, update
 
 from .. import db
+from ..auth import User
 from ..schemas import ContactIn
 from .activities import out as activity_out
 from .activities import timeline_select
@@ -29,11 +30,13 @@ def list_contacts():
 
 
 @router.post("", status_code=201)
-def create_contact(body: ContactIn):
+def create_contact(body: ContactIn, user: User):
     with db.get_engine().begin() as conn:
         require_exists(conn, o, body.organization_id, "Organization")
         new_id = conn.execute(
-            insert(c).values(**body.model_dump()).returning(c.c.id)
+            insert(c)
+            .values(**body.model_dump(), created_by=user, updated_by=user)
+            .returning(c.c.id)
         ).scalar_one()
         return _one(conn, new_id)
 
@@ -45,7 +48,7 @@ def read_contact(contact_id: int):
 
 
 @router.put("/{contact_id}")
-def update_contact(contact_id: int, body: ContactIn):
+def update_contact(contact_id: int, body: ContactIn, user: User):
     with db.get_engine().begin() as conn:
         old = get_or_404(conn, c, contact_id)
         require_exists(conn, o, body.organization_id, "Organization")
@@ -59,7 +62,11 @@ def update_contact(contact_id: int, body: ContactIn):
                 )
                 .values(contact_id=None)
             )
-        conn.execute(update(c).where(c.c.id == contact_id).values(**body.model_dump()))
+        conn.execute(
+            update(c)
+            .where(c.c.id == contact_id)
+            .values(**body.model_dump(), updated_by=user)
+        )
         return _one(conn, contact_id)
 
 

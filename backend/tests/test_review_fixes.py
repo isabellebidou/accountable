@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from backend.tests.conftest import TODAY
+from backend.tests.conftest import TODAY, signed_in
 
 
 def deal_body(org, contact=None, **kw):
@@ -80,5 +80,5 @@ def test_only_local_host_names_are_served(client):
 def test_local_address_with_port_is_served(test_db):
     from backend.main import app
 
-    with TestClient(app, base_url="http://127.0.0.1:8000") as c:
+    with TestClient(app, base_url="http://127.0.0.1:8000", headers=signed_in()) as c:
         assert c.get("/api/health").status_code == 200

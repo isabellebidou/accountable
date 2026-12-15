@@ -124,3 +124,13 @@ for (const viewport of [{ width: 1440, height: 900 }, PHONE]) {
     expect(color).toBe("rgb(7, 59, 76)");
   });
 }
+
+test("the search box fits on a phone and finds a record", async ({ page }) => {
+  await open(page, "/");
+  const box = page.getByRole("combobox", { name: "Search" });
+  const size = (await box.boundingBox())!;
+  expect(size.x + size.width).toBeLessThanOrEqual(PHONE.width);
+  await box.fill("kestrel");
+  await expect(page.getByRole("option", { name: "Kestrel Software" })).toBeVisible();
+  expect(await sideways(page)).toBeLessThanOrEqual(0);
+});

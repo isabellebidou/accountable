@@ -14,7 +14,7 @@ export const OPEN_STAGES: Stage[] = [
   "Negotiation",
 ];
 
-export interface Organization {
+export interface Organization extends Who {
   id: number;
   name: string;
   website: string | null;
@@ -24,12 +24,17 @@ export interface Organization {
   open_deal_count: number;
 }
 
+export interface Who {
+  created_by: string;
+  updated_by: string;
+}
+
 export type Impact = Record<string, number | string>;
 
 export type Status = "lead" | "qualified" | "customer";
 export const STATUSES: Status[] = ["lead", "qualified", "customer"];
 
-export interface Contact {
+export interface Contact extends Who {
   id: number;
   name: string;
   email: string | null;
@@ -40,7 +45,7 @@ export interface Contact {
   organization_name: string | null;
 }
 
-export interface Deal {
+export interface Deal extends Who {
   id: number;
   name: string;
   organization_id: number | null;
@@ -58,7 +63,7 @@ export interface Deal {
 
 export type ActivityType = "note" | "call" | "email" | "stage_change";
 
-export interface Activity {
+export interface Activity extends Who {
   id: number;
   type: ActivityType;
   contact_id: number | null;
@@ -122,4 +127,15 @@ export interface Dashboard {
     stage: Stage;
     value: number;
   }[];
+}
+
+export interface SearchHit {
+  id: number;
+  name: string;
+}
+
+export interface SearchResults {
+  organizations: SearchHit[];
+  contacts: SearchHit[];
+  deals: SearchHit[];
 }

@@ -10,6 +10,7 @@ import EmptyState from "../components/EmptyState";
 import LoadError from "../components/LoadError";
 import Money from "../components/Money";
 import PageHeader from "../components/PageHeader";
+import RecordBy from "../components/RecordBy";
 import SidePanel from "../components/SidePanel";
 import Tag from "../components/Tag";
 import DealForm from "../forms/DealForm";
@@ -113,6 +114,7 @@ export default function DealDetail() {
             </dd>
           </div>
         </dl>
+        <RecordBy record={deal} />
       </section>
 
       <ActivitySection resource="deals" id={id} />

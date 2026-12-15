@@ -1,10 +1,11 @@
 import {
+  keepPreviousData,
   QueryClient,
   useMutation,
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type { Activity, Dashboard, Impact } from "../types";
+import type { Activity, Dashboard, Impact, SearchResults } from "../types";
 import { api } from "./client";
 
 // Any change can affect the dashboard and linked records, so refresh every query,
@@ -89,5 +90,16 @@ export function useDashboard() {
   return useQuery({
     queryKey: ["dashboard"],
     queryFn: () => api.get<Dashboard>("/api/dashboard"),
+  });
+}
+
+export function useSearch(text: string) {
+  const q = text.trim();
+  return useQuery({
+    queryKey: ["search", q],
+    queryFn: () =>
+      api.get<SearchResults>(`/api/search?q=${encodeURIComponent(q)}`),
+    enabled: q !== "",
+    placeholderData: keepPreviousData,
   });
 }

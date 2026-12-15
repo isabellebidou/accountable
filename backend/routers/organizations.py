@@ -2,6 +2,7 @@ from fastapi import APIRouter
 from sqlalchemy import delete, func, insert, select, update
 
 from .. import db, rules
+from ..auth import User
 from ..schemas import OrganizationIn
 from .common import get_or_404
 
@@ -40,10 +41,12 @@ def list_organizations():
 
 
 @router.post("", status_code=201)
-def create_organization(body: OrganizationIn):
+def create_organization(body: OrganizationIn, user: User):
     with db.get_engine().begin() as conn:
         new_id = conn.execute(
-            insert(o).values(**body.model_dump()).returning(o.c.id)
+            insert(o)
+            .values(**body.model_dump(), created_by=user, updated_by=user)
+            .returning(o.c.id)
         ).scalar_one()
         return _with_counts(conn, [get_or_404(conn, o, new_id)])[0]
 
@@ -55,10 +58,14 @@ def read_organization(org_id: int):
 
 
 @router.put("/{org_id}")
-def update_organization(org_id: int, body: OrganizationIn):
+def update_organization(org_id: int, body: OrganizationIn, user: User):
     with db.get_engine().begin() as conn:
         get_or_404(conn, o, org_id)
-        conn.execute(update(o).where(o.c.id == org_id).values(**body.model_dump()))
+        conn.execute(
+            update(o)
+            .where(o.c.id == org_id)
+            .values(**body.model_dump(), updated_by=user)
+        )
         return _with_counts(conn, [get_or_404(conn, o, org_id)])[0]
 
 

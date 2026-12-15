@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, resetData, test } from "../helpers";
+import { expect, resetData, signInToken, test } from "../helpers";
 
 test.beforeEach(resetData);
 
@@ -20,7 +20,8 @@ interface Figures {
   funnel: { stage: string; value: number }[];
 }
 
-const api = async (page: Page): Promise<Figures> => (await page.request.get("/api/dashboard")).json();
+const api = async (page: Page): Promise<Figures> =>
+  (await page.request.get("/api/dashboard", { headers: { Authorization: `Bearer ${await signInToken()}` } })).json();
 const tile = (page: Page, title: string) => page.locator(".tile", { hasText: title });
 
 test("tiles and chart labels match the API figures", async ({ page }) => {

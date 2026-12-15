@@ -7,8 +7,14 @@
     <title>Accountable</title>
     <!-- The mode and the colors load before the first paint, so a reload in dark mode does not flash light. -->
     <script>
-      if (localStorage.getItem("accountable-theme") === "dark")
-        document.documentElement.dataset.theme = "dark";
+      (function () {
+        var saved = localStorage.getItem("accountable-theme");
+        var dark =
+          saved === "dark" ||
+          (saved === "system" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
     </script>
     <link rel="stylesheet" href="/src/styles/tokens.css" />
   </head>

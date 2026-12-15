@@ -8,6 +8,7 @@ import type {
 } from "../types";
 
 export const TODAY = "2027-01-15";
+export const WHO = { created_by: "Sample data", updated_by: "Sample data" };
 
 const organization = {
   website: null,
@@ -21,17 +22,25 @@ export const organizations: Organization[] = [
   {
     ...organization,
     id: 1,
+    ...WHO,
     name: "Acme",
     industry: "Retail",
     contact_count: 1,
     open_deal_count: 1,
   },
-  { ...organization, id: 2, name: "Globex", notes: "Met at a trade show." },
+  {
+    ...organization,
+    id: 2,
+    ...WHO,
+    name: "Globex",
+    notes: "Met at a trade show.",
+  },
 ];
 
 export const contacts: Contact[] = [
   {
     id: 10,
+    ...WHO,
     name: "Ana Silva",
     email: "ana@acme.com",
     phone: null,
@@ -42,6 +51,7 @@ export const contacts: Contact[] = [
   },
   {
     id: 11,
+    ...WHO,
     name: "Bo Chen",
     email: null,
     phone: null,
@@ -55,6 +65,7 @@ export const contacts: Contact[] = [
 export const deals: Deal[] = [
   {
     id: 100,
+    ...WHO,
     name: "Big rollout",
     organization_id: 1,
     organization_name: "Acme",
@@ -70,6 +81,7 @@ export const deals: Deal[] = [
   },
   {
     id: 101,
+    ...WHO,
     name: "Old renewal",
     organization_id: null,
     organization_name: null,
@@ -97,6 +109,7 @@ export const timeline: Activity[] = [
   {
     ...activity,
     id: 1,
+    ...WHO,
     type: "note",
     description: "Send the terms",
     occurred_at: "2027-01-10",
@@ -106,6 +119,7 @@ export const timeline: Activity[] = [
   {
     ...activity,
     id: 2,
+    ...WHO,
     type: "call",
     description: "Intro call",
     occurred_at: "2027-01-08",
@@ -116,6 +130,7 @@ export const timeline: Activity[] = [
   {
     ...activity,
     id: 3,
+    ...WHO,
     type: "email",
     description: "Sent pricing",
     occurred_at: "2027-01-07",
@@ -125,6 +140,7 @@ export const timeline: Activity[] = [
   {
     ...activity,
     id: 4,
+    ...WHO,
     type: "stage_change",
     description: "Moved from New to Proposal",
     occurred_at: "2027-01-06",
@@ -187,6 +203,7 @@ export const dashboard: Dashboard = {
   needs_contact: [
     {
       id: 101,
+      ...WHO,
       name: "Old renewal",
       organization_name: null,
       stage: "Won",
